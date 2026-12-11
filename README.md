@@ -4,6 +4,8 @@ Notes, settings, scripts, speed tests and scenes from the Code Bear video about 
 
 People told us a rented GPU is not really local. So this time the model ran on a normal gaming PC at home. This repo holds everything we wrote down while doing it.
 
+**Want to run it yourself? Start with [RUN.md](RUN.md):** the files, the settings for llama.cpp and Strata, the commands, and a benchmark of both on this card.
+
 ![Autumn Valley Railway, round 9](pictures/railway_round09.jpg)
 
 ## The short version
@@ -11,25 +13,24 @@ People told us a rented GPU is not really local. So this time the model ran on a
 | | |
 |---|---|
 | Card | RTX 4070 Ti Super, 16 GB |
+| CPU, system | Intel i9-14900K, Windows 11 |
 | System RAM | 32 GB |
 | Model | Qwen4-35B-A3B, 3-bit file `UD-IQ3_XXS` (3.06 bits per weight, 28.7 GB on disk) |
-| Server | Strata 0.1.77 on Windows, one slot, pictures on |
+| Server | Strata (engine 0.1.77), one slot, pictures on, draft layer on |
 | Window | 262,144 tokens |
 | Write speed | 196 to 219 tokens a second with an empty window, 165 with 235k tokens inside |
 | Read speed | about 4,700 to 5,800 tokens a second |
 | Agents that worked | pi, Claude Code |
 
-The file is bigger than the card's memory (28.7 GB against 16 GB), so part of the model sits in system RAM. It still wrote at about 200 tokens a second.
+The file is bigger than the card's memory (28.7 GB against 16 GB), so part of the model sits in system RAM. With Strata the card held about 14.7 GB and the PC still had about 11 GB of RAM free. It wrote at about 200 tokens a second.
 
 All numbers come from our own logs. Every speed test is one run per size, so read them as a shape and not as a benchmark.
 
-## What we do not know
+## What we did not test
 
-We want to be clear about the gaps.
-
-- **The launch line on the PC.** The server was started on the PC itself. We only talked to it over the network, so we do not have the exact command or settings.
-- **How the model is split** between the card and system RAM, and how much of each was in use.
-- **Why Strata was faster.** The engine and its settings changed together between day one and day two. We did not isolate the cause.
+- **Answer quality.** We checked exact recall on long prompts and a picture test. We did not compare the wording or reasoning of the two engines.
+- **Why Strata is faster.** We measured it, we did not take it apart. With its draft layer off Strata wrote at 125 tokens a second at 256K, with it on at 174. Tuned llama.cpp wrote at 92.
+- **Other cards.** Everything here is one PC.
 
 ## How we ran it, step by step
 
@@ -37,7 +38,7 @@ We want to be clear about the gaps.
 
 ### Step 1: plain llama.cpp
 
-Day one. The PC served the 3-bit file with plain llama.cpp: 65,536 token window, one slot, no pictures.
+Day one. The PC served the 3-bit file with plain llama.cpp (build 13101, CUDA 12.4), tuned by hand: 65,536 token window, one slot, no pictures yet. The settings are in [RUN.md](RUN.md).
 
 First test: 327 tokens in 2.7 seconds = **121 tokens a second**.
 
@@ -67,7 +68,7 @@ Day two. The same card served the same 3-bit file through Strata, with pictures 
 | 146,639 | 5,245.0 | 172.2 | 28.17 s |
 | 234,729 | 4,921.6 | 165.3 | 48.23 s |
 
-- 196 to 219 against 121 on day one is 62 to 81% faster.
+- 196 to 219 against 121 on day one is 62 to 81% faster. A like-for-like test on the PC itself, same prompts and same 256K window, gave 174 against 92: see [RUN.md](RUN.md).
 - Writing stays fast when the window is full. Waiting does not: the first word takes 48 seconds at 235k tokens, because the model has to read everything first.
 - A photo of a blue paper boat was described correctly in 6.8 seconds.
 
@@ -182,10 +183,11 @@ The game from the phone clip at the start of the video. One prompt: "create a sn
 
 | Folder | What |
 |---|---|
-| [setup](setup) | pi provider entry, Claude Code launcher, raw server replies |
+| [RUN.md](RUN.md) | how to run it: files, settings, commands, llama.cpp against Strata |
+| [setup](setup) | pi provider entry, Claude Code launcher, download script, raw server replies |
 | [speed](speed) | PC speed test script and table; Mac run script and all 30 test rows |
 | [scenes](scenes) | the scenes, every prompt, the railway harness, rules and scores |
-| [notes](notes) | our facts file with a source per number, the video script, the comments that started it |
+| [notes](notes) | the PC session in order, our facts file with a source per number, the video script, the comments that started it |
 | [pictures](pictures) | stills used on this page |
 
 Not in the repo: the model file, the raw agent logs (about 1 GB), the 916 windmill screenshots, and the video project itself (footage, voice, music).

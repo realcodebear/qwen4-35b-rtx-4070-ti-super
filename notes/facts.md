@@ -1,5 +1,7 @@
 # Facts file: Qwen 4 35B on the RTX 4070 Ti Super (our own tests)
 
+Note: this file was written on the Mac side, before we had the log from the PC itself. Where it says something is not known (launch settings, memory split, draft decoding), see [../RUN.md](../RUN.md).
+
 Every number here comes from our own logs. Source file is named per fact.
 
 ## The machine and the server
