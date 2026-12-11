@@ -1,0 +1,50 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 9.
+
+FIRST: read RULES.md in this folder and follow it. There are two new picture views: `castle` (the castle walls and towers, close) and `road` (low beside the main road, looking east to the town).
+
+Result of round 8, seen in the pictures. Good and to be kept: the three big woods with a closed roof of leaves and the groves (502 trees, still 60 frames per second), the road network with the stone bridge, the zebra crossing, the pavements and the level crossing, the soft edges of the waterfall, the smooth round tunnel arch. Your honest notes in the report were useful: keep writing them. Good work.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Five items. Item 1 comes back for the third time, so it is first.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare the two with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Do not change the shape of the track, the roads, the houses, the train, the water, or the places of the trees.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — THE SUMMITS ARE STILL SPIKES, AND FLAT PIECES STILL STICK OUT (third time)
+Pictures: `summits` and `mountains`.
+- In round 7 each summit was one needle. Now each summit is a bundle of many thin needles side by side, like a crown of thorns or a row of shark teeth. That is not what was asked. Look at `mountains`: count the thin points on each summit. There should be none. A real summit seen from far away has an outline with long, calm lines: one slope goes up at a steady angle, there is a short uneven crest, and the other slope goes down. Small bumps on the outline are low and wide, not tall and thin. The slopes of the top third are no steeper than the roof of a house. Test: no point on the outline of the range may be taller than it is wide.
+- Flat pieces: in `summits`, on the right side of the middle mountain and above the tunnel rock, there are still several loose flat grey and white pieces standing out of the rock, like broken glass. Find every one and remove it or make it lie flat in the rock as a thin stream. Take a close picture of that place after the change and check there is no piece left that you can see sky under.
+
+ITEM 2 — THE CARS ARE BLOCKS, AND THE CAR CAMERA IS BEHIND A WALL
+Pictures: `car` (also with `t=5`, `t=25`, `t=45`) and `road`.
+- The camera. In `car` the left third of the picture is filled by a grey wall, and the red car stands in the same place at 5 seconds and at 40 seconds. The camera must follow a car that is really driving, and nothing may stand between the camera and the car: if a building, a tree or a wall is in the way, the camera moves to the other side of the car or higher. Check with three pictures at different times: the car must be in a different place in each one, in full view, with its wheels on the road.
+- If a driving car really does stand still for 40 seconds with no train on the crossing, that is a fault too: find out why and fix it.
+- The shape. The cars are built from a few flat slabs with sharp corners: a flat bonnet, a flat block for the cabin, flat grey sheets for windows. Look at how a real car is shaped. The body is one smooth rounded shell: a bonnet that curves down to the front, a windscreen that leans back, a roof that curves, a rear window that leans, a boot. The sides bulge a little and tuck in under the windows. The corners are round. The wheel arches are round cut-outs and the wheels sit inside them, not outside the body. Windows are dark glass with a light reflection, with thin pillars between them. Add door lines, door handles, mirrors, front grille, headlights with glass, red tail lights, bumpers, number plates, wipers. Tyres are black rubber with a lighter metal rim and hub. The paint is glossy and shows the sky.
+- The different kinds must be easy to tell apart in a picture: a small round city car, a long saloon, an estate with a long roof, a van with a tall box body, a pickup with an open bed, a bus with a row of windows, a tractor with big back wheels and small front wheels.
+
+ITEM 3 — THE LEAVES ARE BIG FLAT CHUNKS
+Pictures: `meadow` (a tree stands close on the right) and `start`. Take your own picture 6 metres from one tree.
+Now: a tree crown is made of about twenty big flat-sided chunks, each as large as a door, each one colour. From close up it looks like a pile of coloured boxes. This breaks rule 5.
+Wanted: a crown that looks like leaves. Thousands of small leaves or many small leafy tufts, each no bigger than a hand's breadth to a forearm, in slightly different shades, with gaps where sky and branches show through, darker inside the crown and brighter on the sunny side. The outline of the crown is fuzzy and uneven, not a set of flat faces. Leaves move a little in the wind. Some leaves fall slowly and some lie on the ground under the tree.
+- There are 502 trees. The frame rate must stay at 60. Check with `node ../look.mjs start air top meadow` right after this change. If it drops, find a cheaper way to get the same look and check again. Do not solve it by removing trees.
+
+ITEM 4 — THE CASTLE IS PLAIN
+Pictures: `castle` and `hill`.
+Now: the castle is smooth beige cylinders and a smooth beige wall, like cardboard tubes. The hill is a smooth green cone with nothing on it.
+Wanted: an old stone castle.
+- Walls and towers of rough grey-brown stone blocks in rows, each stone a slightly different shade, darker and mossy near the ground, with stains under the battlements. The battlements have depth. Arrow slits in the towers, a few small windows with warm light.
+- A gatehouse with a pointed arch, a heavy wooden gate with iron bands, a raised iron grille, and a wooden bridge in front. The side road from item 2 of last round ends at this gate.
+- Pointed tower roofs with slate tiles, flags that wave in the wind, a taller main tower inside the walls, a courtyard with a well.
+- The hill: uneven shape, rock showing through the grass in places, bushes, a few trees on the lower slopes, the road winding up it with a low wall on the outer side.
+
+ITEM 5 — THE PEOPLE ARE BOXES
+Pictures: `houses` and your own close picture of two people on the square from 5 metres.
+Now: each person is a few square boxes: box head, box body, box legs. They stand still.
+Wanted: people with human shape. A round head with hair, a neck, shoulders, a body that narrows at the waist, arms with elbows and hands, legs with knees and shoes. Clothes of the place and the season: coats, scarves, hats, skirts, aprons at the market stalls, in many colours. Different heights, some children. Some walk along the pavements and across the square with swinging arms and legs, some stand and talk in pairs, one sits on a bench, one sells at a stall, a guard stands on the station platform. Walking people keep to the pavements and the square and do not walk through things, cars or each other.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. No errors in any view, and the slowest view not slower than when you started.
+- Reply with a short list. For each item say one of: done and seen in picture X, or not done, or not sure. Add an honest note where something is only partly done.

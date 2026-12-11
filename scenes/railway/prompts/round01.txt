@@ -1,0 +1,34 @@
+You built the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. A reviewer opened it in a browser. The page runs with no errors and every part of the scene is there. Good work. This is review round 1.
+
+Read the whole file first. Then do the three jobs below, in order. Change only what is needed for these jobs. Do not remove any object. Keep all positions, sizes and movements that already work (the train loop, the station stop, the tunnel, the bridge, the river, the lake, the farm, the castle).
+
+You may use node to check that the script in the file has no syntax errors. You still cannot open a browser.
+
+JOB 1 — A WAY FOR THE REVIEWER TO PLACE THE CAMERA
+- The reviewer needs to look at the scene from exact spots. Add this: when the page address carries a part written as view=x,y,z,tx,ty,tz (six numbers), the camera starts at the position (x, y, z) and looks at the point (tx, ty, tz), and the slow automatic turning is switched off. In that mode the camera may go closer than the normal nearest distance and lower than the normal lowest angle, but never below the ground.
+- When the page address also carries a part written as t=seconds (one number), the scene's clock starts at that many seconds instead of zero, so the reviewer can see the train at a chosen moment.
+- When the address carries neither part, the page behaves exactly as it does now.
+
+JOB 2 — BROKEN SHAPES (seen in the browser)
+1. Houses. Seen from close up, every house is broken. The walls are not upright closed boxes. Large slanted flat triangles stick out from the house bodies, some walls are missing so you can see through the house, and the roofs seem to float on thin posts. Every house must be a closed solid body: four upright walls from the ground to the eaves, two triangular gable ends that close the space under the roof, and a pitched roof that sits on the walls with a small overhang. From no direction may you see inside a house or see a stray triangle.
+2. Church. The tower is not a tower. It looks like a tall white spike that gets thinner toward the top, with long white wedges leaning on it. The tower must be an upright box with the same width from bottom to top, standing on the ground, with the clock faces on its upper part and the dark pointed spire on top. The nave must be a closed solid body like the houses.
+3. Check the station building, the barn, the watermill, the castle keep and the gatehouse for the same fault and fix them the same way.
+4. Tunnel rock. It looks like a flat grey box on legs. Along its bottom edge there is a row of black pointed teeth, and the box does not seem to reach the ground. It must be one solid rough rock mass that stands on the ground with no gap, no teeth and no dark underside showing. Its sides are irregular rock, not flat walls. Its top is rough rock with grass patches. The train must still disappear inside it and the two arched tunnel mouths must stay.
+5. Market stalls. The four stall canopies are plain black. They must be striped cloth awnings in the colors asked for in the first brief.
+6. Birds. The birds are far too big, about as large as a house, and they are spread all over the sky. The flock is nine small birds flying together in a loose group, each about one metre across the wings. There is one eagle, larger, about two and a half metres across the wings, circling alone and high.
+7. Mountain stream. The stream on the middle mountain is one straight flat white stripe. It must follow the shape of the slope and bend a little on its way down to the top of the waterfall.
+
+JOB 3 — FIRST STEP TOWARD A REALISTIC LOOK: LIGHT, SKY AND AIR
+The owner of the scene has changed the goal. The scene must no longer look like a flat-colored toy. Over the next rounds it must become as realistic as possible, like a photograph of a real valley taken on a clear autumn afternoon. Still one file, still no image files and no model files: every surface detail must be made inside the page. This round is only about light, sky and air. Later rounds will do the land, the water, the trees, the buildings and the train, so do not start those now.
+1. Sun. One low warm afternoon sun, about 25 degrees above the horizon, in the south-west. It is visible in the sky as a bright disc with a soft glow around it. All shadows fall away from that sun.
+2. Sky. A real sky, not a flat color. Deep clear blue overhead, getting paler toward the horizon, with a warm pale band near the horizon and a brighter warm area around the sun. The change from one color to the next is smooth with no visible bands or steps.
+3. Clouds. The nine far clouds look soft and rounded, lit warm on the side that faces the sun and cooler and darker on the other side. No hard flat facets on them.
+4. Shadows. Shadows are sharp enough to read near the object and soft at the edges. They are not pure black: shaded areas still show their own color, tinted slightly blue by the sky. There are no shadow stripes, no dotted shadow patterns and no flickering on the land, the track or the roofs. Every object in the scene both casts and receives shadows, including the train, the trees and the mountains.
+5. Light balance. Sunlit surfaces are warm and bright but never washed out to white. Surfaces in shade are clearly darker and cooler. Colors look natural, like a photo, not like bright paint. Nothing glows that is not a lamp or the sun.
+6. Air. A thin warm haze makes far things slightly paler and less sharp than near things: the mountains look a little hazier than the village when seen from the camera's starting place. The haze must stay light. The whole scene must still be clear and easy to read.
+7. Surfaces must react to the light in a natural way: no surface looks like flat unlit paint. Metal on the train has a soft shine, water has a bright glint toward the sun, roofs and walls are matt.
+8. The page must still run smoothly.
+
+WHEN YOU ARE DONE
+- Read the changed parts once more and check: every name used exists, every bracket closes, nothing is used before it is made. Run the syntax check with node.
+- Reply with a short list: what you changed for each job, and anything you are not sure about.

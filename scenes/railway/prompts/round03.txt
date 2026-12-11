@@ -1,0 +1,53 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 3.
+
+Result of round 2, seen in a browser: the page runs with no errors. The land now rolls gently and has natural color patches, the mountains have ridges and rock layers, the tunnel rock is a natural shape, the castle hill matches the meadow and the slab edge shows layers. Good work. Some things from round 2 still look wrong (part A). Then there is one new job, the water (part B).
+
+HOW TO WORK THIS ROUND
+- Do part A first, then part B. Do not touch the train, the trees, the buildings, the sky or the light.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+- Work directly. Use node for a syntax check at the end.
+- The goal of the project is a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+PART A — LEFT OVER FROM ROUND 2
+
+1. Mountain faces. Every mountain is covered in clearly visible flat triangles, one light, the next dark, like crumpled paper or a faceted gem. Real rock does not show triangles. The surface must be shaded smoothly so that no single triangle can be seen, from far or from close, while the ridges, gullies and cliff bands stay crisp. The rock detail must come from the shape and from fine color and grain, not from visible triangles.
+2. Mountain shape. The mountains are now too thin and spiky, like tall termite mounds, and the summits end in clusters of needles. Real alpine peaks are broader: a wide massive base, strong shoulders, and one clear summit with a few lower side summits. Keep the present places and heights, but make each mountain fill its whole footprint with a broad solid body.
+3. Snow. Almost no snow is visible now, only a few small white specks. From the camera's starting place the top quarter of each mountain must be clearly snow covered, bright white with a slightly blue shade on the side away from the sun, with a ragged lower edge and tongues of snow reaching down the gullies, and dark rock showing on the steepest faces.
+4. Pines. On each mountain the pines now stand in one tight clump on a single ledge. Spread them out over the lower slopes of each mountain, about twenty per mountain, each upright on the surface, with clear space between them.
+5. Castle hill rocks. The rocks on the hill are large dark blocks. Some stand out from the slope as if floating and one sits at the top edge in front of the castle wall. Make them smaller, half buried in the slope, the same grey as the mountain rock, and keep them away from the castle walls.
+6. Meadow color. The whole land is now a dull olive brown, like dry mud. It must read as a grass meadow in autumn: mostly green, fresh near the water, with yellow dry patches, and bare earth only on paths and worn places. Keep the soft irregular patches.
+7. Grass tufts. The tufts are thin black spikes, far apart, like hairs. They must be soft clumps of many thin blades in the same greens and yellows as the meadow around them, slightly lighter at the tips, and far more of them, so that near the camera the meadow looks like grass and not like a painted floor with spikes.
+8. Slab edge. The cut sides of the slab are covered in large square blocks of color, like big pixels. Replace this with smooth natural layers: turf, dark soil, lighter earth, then rough rock, with soft uneven borders between the layers and fine grain, and no squares.
+9. East tunnel mouth. Beside and above the stone arch there is a flat dark panel, like a black roof slab. The rock must come right up to the arch stones with normal lit rock, no flat dark panel.
+
+PART B — NEW JOB: REALISTIC WATER
+
+What looks wrong now: the lake and the river are flat sheets of one plain bright blue. The river has short white dashes on it that look like road markings. The banks are rows of white blocks. Each waterfall is one flat see-through rectangle.
+
+1. Lake surface
+- Small moving ripples over the whole surface, gentle, never still.
+- The water reflects its surroundings: the sky, the bright area near the sun, and softly the mountains, the tunnel rock and the trees that stand around it. The reflections wobble with the ripples.
+- A path of bright sparkles on the water in the direction of the sun.
+- Color: clear and shallow at the edge, where the pebbly bed can be seen through the water, turning to deep blue-green toward the middle.
+- Rings spread on the water where the waterfall lands, and a small wake follows the boat and each swan.
+
+2. River
+- The water visibly flows from the lake toward the south edge: soft streaks and ripples that travel downstream, faster in the middle than at the edges. Remove the white dashes.
+- The water parts around the bridge piers and is disturbed under the mill wheel.
+- Same reflections, sparkle and clear shallow edges as the lake.
+
+3. Banks and shore
+- Remove the rows of white blocks. The banks are natural: a strip of wet dark earth and small rounded pebbles of mixed grey and brown, then grass that hangs slightly over the edge. Reeds grow in small groups at the lake edge. The water surface lies a little below the grass.
+
+4. Waterfalls (the one from the tunnel rock into the lake, and the one where the river falls off the south edge of the slab)
+- Not a flat sheet. Many separate strands and curtains of white water falling at slightly different speeds, thicker in the middle, breaking up into spray lower down.
+- At the top the water bends smoothly over the edge before it falls.
+- Where the upper waterfall hits the lake: white churning foam, a drifting cloud of fine mist, and wet dark rock behind the fall.
+- The waterfall off the south edge widens as it falls and dissolves into mist far below. It must not end in a hard straight edge.
+
+5. Speed
+- The page must still run smoothly.
+
+WHEN YOU ARE DONE
+- Check the syntax with node. Check that every name you use exists and nothing is used before it is made.
+- Reply with a short list of what you changed and anything you are not sure about.

@@ -1,0 +1,22 @@
+start      errors    0 |  40 fps | _look/start.jpg
+top        errors    0 |  53 fps | _look/top.jpg
+town       errors    0 |  58 fps | _look/town.jpg
+houses     errors    0 |  61 fps | _look/houses.jpg
+train      errors    0 |  59 fps | _look/train.jpg
+coach      errors    0 |  41 fps | _look/coach.jpg
+car        errors    0 |  56 fps | _look/car.jpg
+air        errors    0 |  55 fps | _look/air.jpg
+lake       errors    0 |  61 fps | _look/lake.jpg
+lakelow    errors    0 |  61 fps | _look/lakelow.jpg
+fall       errors    0 |  50 fps | _look/fall.jpg
+river      errors    0 |  54 fps | _look/river.jpg
+southfall  errors    0 |  56 fps | _look/southfall.jpg
+mountains  errors    0 |  60 fps | _look/mountains.jpg
+summits    errors    0 |  61 fps | _look/summits.jpg
+tunnel     errors    0 |  60 fps | _look/tunnel.jpg
+hill       errors    0 |  61 fps | _look/hill.jpg
+castle     errors    0 |  61 fps | _look/castle.jpg
+road       errors    0 |  61 fps | _look/road.jpg
+meadow     errors    0 |  60 fps | _look/meadow.jpg
+edge       errors    0 |  52 fps | _look/edge.jpg
+RESULT: no errors in 21 views, slowest view 40 fps. Now open the pictures and look at them.

@@ -1,0 +1,54 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 5.
+
+Result of round 4, seen in a browser. Good and to be kept: the sky is now a clear blue that pales toward the horizon, the clouds are soft and puffy, the mountain rock has natural tones with scree at the foot and no layer-cake stripes, the pines are spread over the slopes, both waterfalls have a dense white body, the river has soft current lines and white water at the mill wheel, and the lake has rings where the fall lands. Good work.
+
+But round 4 also broke the page. Fix part A before anything else.
+
+The goal of the project is a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Part A first, then B, then C. Do not touch the train, the track or the buildings.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+- A syntax check with node is not enough this round: the fault in part A passes the syntax check and only fails when the picture is drawn. For everything you add that is handed to the graphics card while drawing, make sure it has a real value before the first frame is drawn.
+
+PART A — THE PAGE IS BROKEN (most important)
+
+1. Error on every frame. The browser console shows this error again and again, once per frame:
+   "Uncaught TypeError: Cannot read properties of undefined (reading 'x')"
+   It is thrown while the new grass is being drawn: the one object that holds all 30 000 grass tufts. The wind value that the grass is given for its swaying is a two-number value, and at the moment of drawing that value is empty (undefined). Because of the error the drawing of each frame stops at the grass, so everything that is drawn after it is missing: with the page as it is, a visitor sees only sky, mountains and bare ground, with no town, no trees, no train and no water. Find why the wind value is empty when the grass is first drawn and make sure it always holds two numbers. Then check that the wind value is really updated every frame, so the grass sways.
+
+2. The big rock the tunnel runs through is now full of holes. Its whole surface is a regular pattern where every second triangle is missing, like a net or rows of saw teeth, and you can see through it into the dark inside. It must be one closed solid surface with no holes from any side, smooth natural rock with fine grain, cracks and grassy ledges, wet and darker behind the waterfall.
+
+PART B — LEFT OVER
+
+3. Slab sides. The cut sides of the slab are still built from square blocks of color in rows, most clearly on the south side beside the waterfall. There must be no squares at all: smooth layers of turf, dark soil, lighter earth with small stones, and rough rock, with soft wavy borders.
+
+4. Thin white line on the middle mountain. A thin white line still runs straight down the middle mountain from the summit to the big rock, like a line drawn with chalk. If it is meant to be a mountain stream, it must look like one: it starts below the snow, follows the bottom of a gully, winds from side to side, gets a little wider as it comes down, and is partly hidden by rock. If it is not a stream, remove it.
+
+5. Snow. The snow is now only a small white tip on each summit. Bring it lower: about the upper third of every mountain, with a ragged edge, tongues running down the gullies, and bare dark rock on the steepest faces.
+
+6. Mountain outline. All three mountains are still even, steep, pointed cones, and the middle one is very thin. Real peaks are lopsided: one side steeper than the other, a long ridge running off to one side, a lower second summit or a shoulder, a broad foot. Make the three clearly different from each other.
+
+7. Reflections on the water. The lake and the river still reflect nothing. They are blue with dark blotches. From a low camera at the south shore of the lake, looking north, the big rock, the waterfall and the mountains behind must be seen upside down in the lake, softened and wobbling with the ripples, and the sky color must be seen in the water away from them. Add the path of sun sparkles.
+
+8. River bank. Beside the river near the wooden bridge and the mill, one bank is still a long brown wall with even ribs, like a fence lying down. Make it a low natural bank of wet earth and pebbles that slopes into the water.
+
+PART C — NEW JOB: REALISTIC TREES
+
+What looks wrong now: every leafy tree is a few big flat-faced lumps in one flat color on a thin straight stick, like folded paper. The pines are stacks of plain dark cones.
+
+9. Leafy trees (the autumn trees on the meadow, in the orchard and in the town)
+- Trunk: thicker at the base with a flare where it meets the ground, slightly bent, with rough dark bark, dividing into a few visible main branches that reach into the crown.
+- Crown: not a few flat lumps. A full, irregular mass made of very many small leaf clusters, with gaps where sky and branches show through, lighter where the sun hits and clearly darker inside and underneath.
+- Autumn color varies inside each tree: a red tree has orange and dark red leaves, a yellow tree has green and gold ones. Some trees are still mostly green. No two neighbours the same size or shape.
+- A few leaves fall slowly from some trees, and the grass under each tree has a loose ring of fallen leaves in that tree's colors.
+- The crowns move slightly in the wind.
+
+10. Pines
+- A straight trunk visible at the bottom, then drooping layered branches with a ragged, uneven outline, narrower toward the top, dark green with lighter tips. Not smooth cones.
+
+11. Speed. There are many trees. The page must still run smoothly.
+
+WHEN YOU ARE DONE
+- Check the syntax with node. Then go through every new thing you added this round that takes part in drawing, and confirm each has a real value before the first frame.
+- Reply with a short list of what you changed and anything you are not sure about.

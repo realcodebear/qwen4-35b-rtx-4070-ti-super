@@ -1,0 +1,8 @@
+{
+  "name": "valley-railway-qwen-harness",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}

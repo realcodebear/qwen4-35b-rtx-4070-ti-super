@@ -1,0 +1,63 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 7.
+
+FIRST: read RULES.md in this folder and follow it. There is one new rule at the end. There are three new picture views: `houses`, `train` and `coach` (the last two only work after you do the first step of item 2).
+
+Result of round 6, seen in the pictures. Good and to be kept: the railway is now an irregular closed loop and the train stays on it, the mountains are one connected range with three summits, the grass is fine and soft, the spray at the foot of the waterfall is white, and the page runs with no errors at 60 frames per second. Good work.
+
+One thing was reported as done and is not: see item 4.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Four items. Items 1 and 2 are the big ones. Finish item 1, with pictures, before you start item 2.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare the two with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Do not change the shape of the track, the land, the water or the trees.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — THE HOUSES HAVE NO LIFE
+Pictures to judge it: `houses` and `town`. Take your own close pictures too, from the street, at the height of a person.
+
+What is wrong now: every house is a plain box. The walls are one flat color. The door is a flat brown slab. The windows are black rectangles with two flat brown boards beside them, on one wall only, and the other three walls are blank. The roof is one flat color. All houses have the same shape and size. Nothing around them shows that anyone lives there.
+
+What it must be: an old mountain town where every house is different and lived in.
+- Different kinds of buildings: tall narrow town houses with two floors, low wide cottages, an inn with a hanging sign, a bakery with a shop window, at least one house with dark timber beams showing in white walls. Different sizes, different roof heights. Some have a dormer window in the roof, a porch, a balcony or a small side shed.
+- Walls: rough plaster with slight stains and weathering near the ground, a base of grey stone under each house, timber beams or brick on some. Never one flat color from top to bottom.
+- Windows on every wall, not on one: a frame, cross bars, glass that is not black but catches the color of the sky, a sill, flower boxes with red and pink flowers under some, shutters that stand at slightly different angles, curtains behind a few, and a warm yellow light inside some of them.
+- Doors: a frame around the door, panels on it, a handle, a stone step in front, a small lantern beside it. Different door colors.
+- Roofs: visible rows of tiles, a ridge along the top, an edge that hangs over the wall, a gutter, a few darker mossy patches, and a brick chimney. Smoke rises slowly from some chimneys and drifts with the wind.
+- Life around the houses: low garden fences and gates, flower beds, vegetable patches, benches, a washing line with clothes, a woodpile against a wall, barrels and crates, a hand cart, a cat on a wall, and a few people standing in the square and at the market stalls.
+- Do the same care for the station building, the church and the mill, but keep their places.
+
+Done means: in `houses`, no building looks like a plain box, no wall is blank, no two neighbours are the same, and you can see windows with frames and glass, real doors, tiled roofs and chimney smoke.
+
+ITEM 2 — THE TRAIN MUST BE A VINTAGE STEAM TRAIN
+First step: add two reviewer cameras to the page address. With `?view=train` the camera sits about 14 metres to the side of the engine, a little above it, looking at it, wherever the engine is. With `?view=coach` it does the same for the middle coach. They follow the train. Keep the old `?view=x,y,z,tx,ty,tz` working. Then `node ../look.mjs train coach` gives you the pictures.
+
+What is wrong now: the coaches are plain boxes, red below and cream above, with black holes for windows. The wheels are flat black discs. The engine is small and simple. Nothing says this is an old train.
+
+What it must be: a steam train from about a hundred years ago, the kind kept in a railway museum.
+- Engine: a long round black boiler with polished brass bands, a brass dome and a safety valve on top, a tall funnel, a cab with side windows and a curved roof, a pointed guard at the front, a big round lamp, buffers, handrails along the boiler, and a number plate. Dark green or black with red and gold lines.
+- Wheels: big driving wheels with spokes, joined by side rods that move up and down as the wheels turn, small wheels at the front. The wheels turn at the speed the train moves.
+- Tender behind the engine, with a heap of black coal.
+- Smoke and steam: grey-white puffs from the funnel that rise and trail back behind the train, more when it starts from the station, and thin white steam near the wheels when it stands.
+- Coaches: old wooden coaches with panelled sides in deep red or dark green with gold lines, a row of tall windows with rounded tops, frames, glass and warm light inside, a curved roof with small vents, an open platform with a railing and steps at each end, gold lettering on the side, spoked wheels, and couplings between the coaches.
+- A red lamp on the back of the last coach.
+
+Done means: in `train` and `coach` nothing looks like a plain box, and the train is clearly an old steam train.
+
+ITEM 3 — THE FRONT OF THE MOUNTAIN RANGE IS A FLAT WALL
+Pictures: `meadow`, `tunnel`, `start`, `top`.
+
+What is wrong now: the range is connected, which is right, but the side that faces the valley is one sheer flat wall, like a brown curtain, with straight vertical streaks from top to bottom. It rises straight out of the meadow. In `top` the front edge of the range is almost a straight line. In `meadow` and `tunnel` the background is just a flat brown wall.
+
+What it must be: the range comes down to the valley in steps. Rounded foothills in front, with grass and pines on them, then steeper rock slopes with ledges and gullies behind, then the summits. Side ridges reach out toward the valley at different lengths, so that in `top` the front edge of the range is deeply uneven. No vertical streaks. The rock shows slanting layers, ledges, cracks and scree, in several tones. The snow covers about the upper third of each summit, as in round 5.
+
+ITEM 4 — TWO THINGS STILL THERE
+Picture: `fall`, and `mountains`.
+- The pale patch. In round 6 you reported this as done. It is not: in `fall` the same pale, jagged, cut-out shape is still there around the waterfall, lighter than the rock around it. Take the picture, find the pale shape, and do not stop until it is gone. Wet rock is darker than dry rock: a dark wet band behind and beside the water, with moss at its edges.
+- The white pole. A thin straight white line still stands on the rock above the waterfall and runs up the middle mountain, like a flagpole. If it is a stream, it must wind down a gully, get wider on the way down, and feed the waterfall. If not, remove it.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. No errors in any view, and the slowest view not slower than when you started.
+- Reply with a short list. For each item say one of: done and seen in picture X, or not done, or not sure.

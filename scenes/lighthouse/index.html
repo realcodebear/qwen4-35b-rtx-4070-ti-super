@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse Island at Dusk</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #0a0f2a; }
+  #hint {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font: 13px sans-serif;
+    user-select: none;
+    pointer-events: none;
+  }
+  #vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+      rgba(0, 0, 0, 0) 55%, rgba(5, 8, 25, 0.45) 100%);
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hint">drag to orbit · scroll to zoom</div>
+<div id="vignette"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const GROUND = 3.8;
+
+let renderer, scene, camera, controls;
+let nearSea, nearSeaGeo;
+let beamPivot;
+let lighthouse, house, boat;
+let sailboat;
+let foam;
+let vane;
+let shootingStar;
+const smoke = [];
+const trees = [];
+const birds = [];
+const clouds = [];
+const fireflies = [];
+const starGroups = [];
+const starSpeeds = [0.7, 1.1, 1.6];
+const clock = new THREE.Clock();
+
+// ---------- helper ----------
+function makeMesh(geometry, colorHex, options = {}) {
+  const material = new THREE.MeshStandardMaterial({
+    color: colorHex,
+    roughness: 0.85,
+    metalness: 0,
+    flatShading: true
+  });
+  if (options.roughness !== undefined) material.roughness = options.roughness;
+  if (options.metalness !== undefined) material.metalness = options.metalness;
+  if (options.flatShading !== undefined) material.flatShading = options.flatShading;
+  if (options.emissive !== undefined) material.emissive = new THREE.Color(options.emissive);
+  if (options.emissiveIntensity !== undefined) material.emissiveIntensity = options.emissiveIntensity;
+  if (options.transparent !== undefined) material.transparent = options.transparent;
+  if (options.opacity !== undefined) material.opacity = options.opacity;
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+let glowTexture = null;
+function makeGlow(colorHex, size, opacity) {
+  if (!glowTexture) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.25, 'rgba(255,255,255,0.45)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 256);
+    glowTexture = new THREE.CanvasTexture(c);
+    glowTexture.colorSpace = THREE.SRGBColorSpace;
+  }
+  const material = new THREE.SpriteMaterial({
+    map: glowTexture,
+    color: colorHex,
+    transparent: true,
+    opacity: opacity,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    fog: false
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(size, size, 1);
+  return sprite;
+}
+
+function waveHeight(worldX, worldZ, time) {
+  const x = worldX;
+  const y = -worldZ;
+  const dist = Math.sqrt(x * x + y * y);
+  const fade = Math.max(0, 1 - dist / 150);
+  return (Math.sin(x * 0.15 + time * 1.2) * 0.35 +
+          Math.cos(y * 0.12 + time * 0.9) * 0.3) * fade;
+}
+
+// ---------- renderer & camera ----------
+function setupRenderer() {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xe0805a, 30, 330);
+
+  camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(32, 14, 38);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 9, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.minDistance = 15;
+  controls.maxDistance = 110;
+  controls.maxPolarAngle = Math.PI / 2 - 0.05;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.4;
+  controls.update();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+}
+
+// ---------- 1. sky ----------
+function buildSky() {
+  const skyGeo = new THREE.SphereGeometry(450, 32, 16);
+  const pos = skyGeo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+
+  const horizon = new THREE.Color(0xff8f5e);
+  const purple = new THREE.Color(0x6a3f7a);
+  const dark = new THREE.Color(0x0a0f2a);
+  const tmp = new THREE.Color();
+
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    if (y < 0) {
+      tmp.copy(horizon);
+    } else {
+      const t = THREE.MathUtils.clamp(y / 450, 0, 1);
+      if (t <= 0.25) {
+        tmp.copy(horizon).lerp(purple, t / 0.25);
+      } else {
+        tmp.copy(purple).lerp(dark, (t - 0.25) / 0.75);
+      }
+    }
+    colors[i * 3] = tmp.r;
+    colors[i * 3 + 1] = tmp.g;
+    colors[i * 3 + 2] = tmp.b;
+  }
+  skyGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const skyMat = new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    side: THREE.BackSide,
+    fog: false
+  });
+  const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+  scene.add(skyMesh);
+
+  const envScene = new THREE.Scene();
+  envScene.add(skyMesh.clone());
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(envScene).texture;
+
+  const sun = new THREE.Mesh(
+    new THREE.SphereGeometry(8, 24, 16),
+    new THREE.MeshBasicMaterial({ color: 0xffd9a0, fog: false })
+  );
+  sun.position.set(-120, 18, -160);
+  scene.add(sun);
+
+  const sunGlow = makeGlow(0xffa060, 110, 0.9);
+  sunGlow.position.set(-112, 17, -149);
+  scene.add(sunGlow);
+
+  const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(6, 24, 16),
+    new THREE.MeshBasicMaterial({ color: 0xdfe6ff, fog: false })
+  );
+  moon.position.set(150, 60, 140);
+  scene.add(moon);
+
+  const moonGlow = makeGlow(0xaabbff, 45, 0.5);
+  moonGlow.position.set(140, 56, 131);
+  scene.add(moonGlow);
+
+  const buckets = [[], [], []];
+  let placed = 0;
+  const dir = new THREE.Vector3();
+  while (placed < 800) {
+    dir.randomDirection();
+    if (dir.y > 0.25) {
+      buckets[placed % 3].push(dir.x * 400, dir.y * 400, dir.z * 400);
+      placed++;
+    }
+  }
+  for (let k = 0; k < 3; k++) {
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(buckets[k], 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 1.5,
+      sizeAttenuation: false,
+      transparent: true,
+      opacity: 0.75,
+      fog: false
+    });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+    starGroups.push(stars);
+  }
+
+  shootingStar = makeGlow(0xffffff, 5, 0);
+  scene.add(shootingStar);
+}
+
+// ---------- 2. lights ----------
+function buildLights() {
+  const hemi = new THREE.HemisphereLight(0x5a6aa8, 0x4a3a44, 0.7);
+  scene.add(hemi);
+
+  const sun = new THREE.DirectionalLight(0xffb07a, 1.6);
+  sun.position.set(-60, 40, -80);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -40;
+  sun.shadow.camera.right = 40;
+  sun.shadow.camera.top = 40;
+  sun.shadow.camera.bottom = -40;
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 200;
+  sun.shadow.bias = -0.0005;
+  scene.add(sun);
+
+  // cool fill light from the camera side so the island is not a black silhouette
+  const fill = new THREE.DirectionalLight(0x93a4e6, 1.1);
+  fill.position.set(50, 30, 70);
+  scene.add(fill);
+}
+
+// ---------- 3. sea ----------
+function buildSea() {
+  const farSea = makeMesh(
+    new THREE.PlaneGeometry(2000, 2000),
+    0x2f6288,
+    { roughness: 0.3, metalness: 0.15 }
+  );
+  farSea.rotation.x = -Math.PI / 2;
+  farSea.position.y = -0.8;
+  farSea.castShadow = false;
+  scene.add(farSea);
+
+  nearSeaGeo = new THREE.PlaneGeometry(300, 300, 100, 100);
+  nearSea = makeMesh(nearSeaGeo, 0x2f6288, {
+    roughness: 0.3,
+    metalness: 0.15,
+    flatShading: true
+  });
+  nearSea.rotation.x = -Math.PI / 2;
+  nearSea.position.y = 0;
+  nearSea.castShadow = false;
+  nearSea.receiveShadow = true;
+  scene.add(nearSea);
+}
+
+// ---------- 4. island ----------
+function buildIsland() {
+  const rock = makeMesh(new THREE.CylinderGeometry(14, 18, 4, 9), 0x8d8274);
+  rock.position.set(0, 1, 0);
+  scene.add(rock);
+
+  const grass = makeMesh(new THREE.CylinderGeometry(13.5, 14, 0.8, 9), 0x4f8a3c);
+  grass.position.set(0, 3.4, 0);
+  scene.add(grass);
+
+  const sandLedge = makeMesh(new THREE.CylinderGeometry(17.5, 20, 1.6, 11), 0xc9b48a);
+  sandLedge.position.set(0, 0, 0);
+  scene.add(sandLedge);
+
+  const rockShades = [0x7a7066, 0x6c6359, 0x8a7f73];
+
+  for (let i = 0; i < 12; i++) {
+    if (i === 3) continue;
+    const r = THREE.MathUtils.randFloat(0.8, 2.0);
+    const shoreRock = makeMesh(
+      new THREE.IcosahedronGeometry(r, 0),
+      rockShades[Math.floor(Math.random() * rockShades.length)]
+    );
+    const angle = (i / 12) * Math.PI * 2;
+    const radius = THREE.MathUtils.randFloat(20.5, 24);
+    shoreRock.position.set(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius);
+    shoreRock.rotation.set(
+      Math.random() * Math.PI,
+      Math.random() * Math.PI,
+      Math.random() * Math.PI
+    );
+    shoreRock.scale.set(
+      THREE.MathUtils.randFloat(0.8, 1.5),
+      THREE.MathUtils.randFloat(0.45, 0.75),
+      THREE.MathUtils.randFloat(0.8, 1.5)
+    );
+    scene.add(shoreRock);
+  }
+
+  for (let i = 0; i < 14; i++) {
+    const angle = (i / 14) * Math.PI * 2 + 0.2;
+    if (Math.abs(angle - Math.PI / 2) < 0.35) continue;
+    const r = THREE.MathUtils.randFloat(0.6, 1.3);
+    const height = THREE.MathUtils.randFloat(0.9, 2.4);
+    const slopeRadius = 17 - height;
+    const placedRadius = slopeRadius - r * 0.3;
+    const boulder = makeMesh(
+      new THREE.IcosahedronGeometry(r, 0),
+      rockShades[Math.floor(Math.random() * rockShades.length)]
+    );
+    boulder.position.set(
+      Math.cos(angle) * placedRadius,
+      height,
+      Math.sin(angle) * placedRadius
+    );
+    boulder.rotation.set(
+      Math.random() * Math.PI,
+      Math.random() * Math.PI,
+      Math.random() * Math.PI
+    );
+    boulder.scale.set(
+      THREE.MathUtils.randFloat(0.8, 1.4),
+      THREE.MathUtils.randFloat(0.5, 0.8),
+      THREE.MathUtils.randFloat(0.8, 1.4)
+    );
+    scene.add(boulder);
+  }
+
+  foam = new THREE.Mesh(
+    new THREE.RingGeometry(18.7, 19.9, 48),
+    new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.2,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    })
+  );
+  foam.rotation.x = -Math.PI / 2;
+  foam.position.y = 0.12;
+  foam.castShadow = false;
+  foam.receiveShadow = false;
+  scene.add(foam);
+
+  const dirtPath = makeMesh(new THREE.BoxGeometry(1.7, 0.04, 9.6), 0x9a8560);
+  dirtPath.position.set(0, GROUND + 0.02, 8.3);
+  dirtPath.castShadow = false;
+  scene.add(dirtPath);
+
+  for (let i = 0; i < 10; i++) {
+    let x, z;
+    do {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = THREE.MathUtils.randFloat(5, 11);
+      x = Math.cos(angle) * radius;
+      z = Math.sin(angle) * radius;
+    } while (
+      (Math.abs(x) < 1.6 && z > 0) ||
+      (x > 3.5 && x < 8.5 && z > 0.9 && z < 5.2)
+    );
+    const r = THREE.MathUtils.randFloat(0.5, 0.9);
+    const bush = makeMesh(new THREE.IcosahedronGeometry(r, 1), 0x3f7a35);
+    bush.position.set(x, GROUND + 0.3, z);
+    bush.scale.y = 0.7;
+    scene.add(bush);
+  }
+
+  const flowerColors = [0xfff2a8, 0xff9ecb, 0xffffff, 0xc9a8ff];
+  for (let i = 0; i < 60; i++) {
+    const color = flowerColors[i % 4];
+    let x, z;
+    do {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = THREE.MathUtils.randFloat(4.5, 11.5);
+      x = Math.cos(angle) * radius;
+      z = Math.sin(angle) * radius;
+    } while (
+      (Math.abs(x) < 1.6 && z > 0) ||
+      (x > 3.5 && x < 8.5 && z > 0.9 && z < 5.2)
+    );
+    const flower = makeMesh(new THREE.SphereGeometry(0.09, 6, 4), color, {
+      emissive: color,
+      emissiveIntensity: 0.35
+    });
+    flower.position.set(x, GROUND + 0.1, z);
+    flower.castShadow = false;
+    scene.add(flower);
+  }
+
+  for (let i = 0; i < 50; i++) {
+    let x, z;
+    do {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = THREE.MathUtils.randFloat(4.5, 11.5);
+      x = Math.cos(angle) * radius;
+      z = Math.sin(angle) * radius;
+    } while (
+      (Math.abs(x) < 1.6 && z > 0) ||
+      (x > 3.5 && x < 8.5 && z > 0.9 && z < 5.2)
+    );
+    const tuft = makeMesh(
+      new THREE.ConeGeometry(0.12, 0.35, 5),
+      i % 2 === 0 ? 0x3a7030 : 0x5c9a45
+    );
+    tuft.position.set(x, GROUND + 0.175, z);
+    tuft.castShadow = false;
+    scene.add(tuft);
+  }
+
+  for (let i = 0; i < 36; i++) {
+    if (i === 9) continue;
+    const angle = (i / 36) * Math.PI * 2;
+    const post = makeMesh(new THREE.BoxGeometry(0.12, 0.9, 0.12), 0xd8cfc0);
+    post.position.set(Math.cos(angle) * 12, GROUND + 0.45, Math.sin(angle) * 12);
+    scene.add(post);
+  }
+  for (const y of [GROUND + 0.45, GROUND + 0.8]) {
+    const rail = makeMesh(
+      new THREE.TorusGeometry(12, 0.035, 6, 64, Math.PI * 2 - 0.35),
+      0xd8cfc0
+    );
+    rail.rotation.x = Math.PI / 2;
+    rail.rotation.z = Math.PI / 2 + 0.175;
+    rail.position.y = y;
+    scene.add(rail);
+  }
+}
+
+// ---------- 5. lighthouse ----------
+function buildLighthouse() {
+  lighthouse = new THREE.Group();
+  lighthouse.position.set(0, GROUND, 0);
+  scene.add(lighthouse);
+
+  const foundation = makeMesh(new THREE.CylinderGeometry(3.4, 3.8, 1.0, 16), 0x8a8378);
+  foundation.position.y = 0.5;
+  lighthouse.add(foundation);
+
+  for (let i = 0; i < 7; i++) {
+    const bottomRadius = 2.8 - i * (1 / 7);
+    const topRadius = 2.8 - (i + 1) * (1 / 7);
+    const seg = makeMesh(
+      new THREE.CylinderGeometry(topRadius, bottomRadius, 2, 24),
+      i % 2 === 0 ? 0xf2efe6 : 0xc8372d,
+      { flatShading: false }
+    );
+    seg.position.y = 2 + 2 * i;
+    lighthouse.add(seg);
+  }
+
+  const doorFrame = makeMesh(new THREE.BoxGeometry(1.3, 2.15, 0.12), 0xd8d2c4);
+  doorFrame.position.set(0, 2.05, 2.66);
+  lighthouse.add(doorFrame);
+
+  const door = makeMesh(new THREE.BoxGeometry(1.0, 1.9, 0.2), 0x8a5a34);
+  door.position.set(0, 1.95, 2.72);
+  lighthouse.add(door);
+
+  const doorBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.1, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffd27a })
+  );
+  doorBulb.position.set(0, 3.25, 2.85);
+  lighthouse.add(doorBulb);
+
+  const doorGlow = makeGlow(0xffc56b, 1.6, 0.7);
+  doorGlow.position.set(0, 3.25, 2.95);
+  lighthouse.add(doorGlow);
+
+  const windowPositions = [
+    [0, 5, 2.49], [0, 8.5, 2.24], [0, 12, 1.99],
+    [0, 5, -2.49], [0, 8.5, -2.24], [0, 12, -1.99]
+  ];
+  for (const [x, y, z] of windowPositions) {
+    const w = makeMesh(new THREE.BoxGeometry(0.5, 0.8, 0.15), 0xffcf6b, {
+      emissive: 0xffb347,
+      emissiveIntensity: 1.5
+    });
+    w.position.set(x, y, z);
+    lighthouse.add(w);
+
+    const sill = makeMesh(new THREE.BoxGeometry(0.7, 0.08, 0.22), 0xd8d2c4);
+    sill.position.set(x, y - 0.45, z);
+    lighthouse.add(sill);
+
+    const glow = makeGlow(0xffb347, 1.8, 0.55);
+    glow.position.set(x, y, z + Math.sign(z) * 0.2);
+    lighthouse.add(glow);
+  }
+
+  const deck = makeMesh(new THREE.CylinderGeometry(2.6, 2.6, 0.3, 24), 0x2b2b30);
+  deck.position.y = 15.15;
+  lighthouse.add(deck);
+
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const bracket = makeMesh(new THREE.BoxGeometry(0.12, 0.6, 0.7), 0x2b2b30);
+    bracket.position.set(Math.sin(angle) * 2.1, 14.7, Math.cos(angle) * 2.1);
+    bracket.rotation.y = angle;
+    lighthouse.add(bracket);
+  }
+
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const post = makeMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), 0x2b2b30);
+    post.position.set(Math.cos(a) * 2.45, 15.75, Math.sin(a) * 2.45);
+    lighthouse.add(post);
+  }
+
+  const ring = makeMesh(new THREE.TorusGeometry(2.45, 0.04, 8, 48), 0x2b2b30);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 16.2;
+  lighthouse.add(ring);
+
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xbfe8ff,
+    roughness: 0.1,
+    metalness: 0,
+    flatShading: true,
+    transparent: true,
+    opacity: 0.15
+  });
+  glassMat.depthWrite = false;
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 2.2, 12), glassMat);
+  glass.position.y = 16.4;
+  glass.castShadow = false;
+  glass.receiveShadow = true;
+  lighthouse.add(glass);
+
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const bar = makeMesh(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 6), 0x2b2b30);
+    bar.position.set(Math.sin(angle) * 1.5, 16.4, Math.cos(angle) * 1.5);
+    lighthouse.add(bar);
+  }
+
+  const lamp = new THREE.Mesh(
+    new THREE.SphereGeometry(0.55, 16, 12),
+    new THREE.MeshBasicMaterial({ color: 0xfffbe0 })
+  );
+  lamp.material.toneMapped = false;
+  lamp.position.y = 16.4;
+  lighthouse.add(lamp);
+
+  const lampLight = new THREE.PointLight(0xffe9a0, 40, 40, 2);
+  lampLight.position.y = 16.4;
+  lampLight.castShadow = false;
+  lighthouse.add(lampLight);
+
+  const lampGlow = makeGlow(0xffe9a0, 7, 0.9);
+  lampGlow.position.y = 16.4;
+  lighthouse.add(lampGlow);
+
+  const roof = makeMesh(new THREE.ConeGeometry(1.9, 1.6, 12), 0xa12a22);
+  roof.position.y = 18.3;
+  lighthouse.add(roof);
+
+  const roofBall = makeMesh(new THREE.SphereGeometry(0.18, 12, 8), 0x2b2b30);
+  roofBall.position.y = 19.2;
+  lighthouse.add(roofBall);
+
+  vane = new THREE.Group();
+  vane.position.y = 19.3;
+  lighthouse.add(vane);
+
+  const vanePole = makeMesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 6), 0x2b2b30);
+  vanePole.position.y = 0.45;
+  vane.add(vanePole);
+
+  const vaneArrow = makeMesh(new THREE.BoxGeometry(0.9, 0.06, 0.02), 0x2b2b30);
+  vaneArrow.position.y = 0.85;
+  vane.add(vaneArrow);
+
+  // rotating beam
+  beamPivot = new THREE.Group();
+  beamPivot.position.y = 16.4;
+  lighthouse.add(beamPivot);
+
+  for (const rot of [0, Math.PI]) {
+    for (const [radius, opacity] of [[3.2, 0.056], [2.0, 0.08], [0.9, 0.128]]) {
+      const geometry = new THREE.ConeGeometry(radius, 55, 32, 1, true);
+      geometry.translate(0, -27.5, 0);
+      geometry.rotateZ(Math.PI / 2);
+      const bp = geometry.attributes.position;
+      const bc = new Float32Array(bp.count * 3);
+      for (let k = 0; k < bp.count; k++) {
+        const c = Math.max(0, 1 - bp.getX(k) / 55);
+        bc[k * 3] = c; bc[k * 3 + 1] = c; bc[k * 3 + 2] = c;
+      }
+      geometry.setAttribute('color', new THREE.BufferAttribute(bc, 3));
+      const material = new THREE.MeshBasicMaterial({
+        color: 0xfff3b8,
+        vertexColors: true,
+        transparent: true,
+        opacity: opacity,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        fog: false
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.rotation.y = rot;
+      mesh.castShadow = false;
+      beamPivot.add(mesh);
+    }
+  }
+
+  const spot = new THREE.SpotLight(0xfff0b0, 300, 120, 0.12, 0.6, 2);
+  spot.position.set(0, 0, 0);
+  spot.castShadow = false;
+  spot.target.position.set(10, 0, 0);
+  beamPivot.add(spot);
+  beamPivot.add(spot.target);
+}
+
+// ---------- 6. keeper's house ----------
+function buildHouse() {
+  house = new THREE.Group();
+  house.position.set(6, GROUND, 3);
+  scene.add(house);
+
+  const walls = makeMesh(new THREE.BoxGeometry(4, 2.6, 3.2), 0xe8e0d0);
+  walls.position.y = 1.3;
+  house.add(walls);
+
+  const roofGeo = new THREE.ConeGeometry(3.2, 1.8, 4);
+  roofGeo.rotateY(Math.PI / 4);
+  const roof = makeMesh(roofGeo, 0x7a3b2e);
+  roof.position.y = 3.5;
+  roof.scale.z = 0.8;
+  house.add(roof);
+
+  const chimney = makeMesh(new THREE.BoxGeometry(0.5, 1.2, 0.5), 0x5b4a42);
+  chimney.position.set(1.2, 3.6, 0);
+  house.add(chimney);
+
+  const door = makeMesh(new THREE.BoxGeometry(0.8, 1.6, 0.1), 0x4a2f1c);
+  door.position.set(0, 0.8, 1.62);
+  house.add(door);
+
+  const knob = makeMesh(new THREE.SphereGeometry(0.05, 8, 6), 0xd9b25a);
+  knob.position.set(0.28, 0.8, 1.68);
+  house.add(knob);
+
+  const doorstep = makeMesh(new THREE.BoxGeometry(1.2, 0.15, 0.5), 0x9a938a);
+  doorstep.position.set(0, 0.075, 1.85);
+  house.add(doorstep);
+
+  for (const x of [-1.2, 1.2]) {
+    const w = makeMesh(new THREE.BoxGeometry(0.7, 0.7, 0.1), 0xffcf6b, {
+      emissive: 0xffb347,
+      emissiveIntensity: 1.5
+    });
+    w.position.set(x, 1.5, 1.62);
+    house.add(w);
+
+    // frame: four thin strips around the window, sticking out past the glass
+    for (const dy of [-0.39, 0.39]) {
+      const strip = makeMesh(new THREE.BoxGeometry(0.86, 0.08, 0.14), 0x4a2f1c);
+      strip.position.set(x, 1.5 + dy, 1.62);
+      house.add(strip);
+    }
+    for (const dx of [-0.39, 0.39]) {
+      const strip = makeMesh(new THREE.BoxGeometry(0.08, 0.86, 0.14), 0x4a2f1c);
+      strip.position.set(x + dx, 1.5, 1.62);
+      house.add(strip);
+    }
+    // cross bars across the middle
+    const vBar = makeMesh(new THREE.BoxGeometry(0.06, 0.7, 0.14), 0x4a2f1c);
+    vBar.position.set(x, 1.5, 1.63);
+    house.add(vBar);
+    const hBar = makeMesh(new THREE.BoxGeometry(0.7, 0.06, 0.14), 0x4a2f1c);
+    hBar.position.set(x, 1.5, 1.63);
+    house.add(hBar);
+
+    const glow = makeGlow(0xffb347, 1.8, 0.55);
+    glow.position.set(x, 1.5, 1.85);
+    house.add(glow);
+  }
+
+  // side windows facing left and right
+  for (const side of [-1, 1]) {
+    const w = makeMesh(new THREE.BoxGeometry(0.7, 0.7, 0.1), 0xffcf6b, {
+      emissive: 0xffb347,
+      emissiveIntensity: 1.5
+    });
+    w.position.set(side * 2.05, 1.5, 0);
+    w.rotation.y = Math.PI / 2;
+    house.add(w);
+
+    const glow = makeGlow(0xffb347, 1.8, 0.55);
+    glow.position.set(side * 2.25, 1.5, 0);
+    house.add(glow);
+  }
+
+  const porchLight = new THREE.PointLight(0xffb86b, 6, 8, 2);
+  porchLight.position.set(0, 1.6, 2.6);
+  house.add(porchLight);
+
+  for (let i = 0; i < 12; i++) {
+    const puff = makeGlow(0xcfcfd6, 0.6, 0.5);
+    puff.material.blending = THREE.NormalBlending;
+    puff.material.fog = true;
+    house.add(puff);
+    smoke.push(puff);
+  }
+}
+
+// ---------- 7. pine trees ----------
+function buildTrees() {
+  const spots = [
+    [-7, 4], [-9, -2], [-5, -8], [3, -9], [9, -5], [-3, 9], [-10, 5]
+  ];
+  const treeGreens = [0x2a5f35, 0x2f6b3a, 0x3b7a45];
+  for (const [x, z] of spots) {
+    const tree = new THREE.Group();
+    tree.position.set(x, GROUND, z);
+
+    const trunk = makeMesh(new THREE.CylinderGeometry(0.18, 0.25, 1.2, 6), 0x5a3d24);
+    trunk.position.y = 0.6;
+    tree.add(trunk);
+
+    const green = treeGreens[Math.floor(Math.random() * treeGreens.length)];
+    const coneSpecs = [
+      [1.3, 1.6],
+      [1.0, 1.6],
+      [0.7, 1.6]
+    ];
+    const coneYs = [1.6, 2.5, 3.4];
+    for (let i = 0; i < 3; i++) {
+      const cone = makeMesh(
+        new THREE.ConeGeometry(coneSpecs[i][0], coneSpecs[i][1], 7),
+        green
+      );
+      cone.position.y = coneYs[i];
+      tree.add(cone);
+    }
+
+    const s = THREE.MathUtils.randFloat(0.8, 1.3);
+    tree.scale.setScalar(s);
+    tree.rotation.y = Math.random() * Math.PI * 2;
+    scene.add(tree);
+    trees.push(tree);
+  }
+}
+
+// ---------- 8. path, steps and dock ----------
+function buildPathAndDock() {
+  for (let k = 0; k < 8; k++) {
+    const stone = makeMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 7), 0x9a938a);
+    stone.position.set(k % 2 === 0 ? 0.25 : -0.25, 3.84, 3.6 + k * 1.27);
+    scene.add(stone);
+  }
+
+  for (let k = 0; k < 6; k++) {
+    const step = makeMesh(new THREE.BoxGeometry(1.6, 0.25, 0.6), 0x8a6a45);
+    step.position.set(0, 3.5 - k * 0.45, 14.0 + k * 0.45);
+    scene.add(step);
+  }
+
+  // side beams holding the steps, tilted ~45 degrees from island to dock
+  for (const x of [-0.72, 0.72]) {
+    const beam = makeMesh(new THREE.BoxGeometry(0.14, 0.14, 3.6), 0x5c452c);
+    beam.position.set(x, 2.0, 15.1);
+    beam.rotation.x = Math.PI / 4;
+    scene.add(beam);
+  }
+
+  for (let i = 0; i < 15; i++) {
+    const plank = makeMesh(new THREE.BoxGeometry(2.2, 0.12, 0.5), 0x8a6a45);
+    plank.position.set(0, 1.0, 16.8 + i * 0.6);
+    scene.add(plank);
+  }
+
+  for (const z of [17.5, 20, 22.5, 25]) {
+    for (const x of [-1.0, 1.0]) {
+      const post = makeMesh(new THREE.CylinderGeometry(0.14, 0.14, 3.2, 8), 0x5c452c);
+      post.position.set(x, -0.3, z);
+      scene.add(post);
+    }
+  }
+
+  const pole = makeMesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 8), 0x2b2b30);
+  pole.position.set(0.9, 2.2, 25);
+  scene.add(pole);
+
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 12, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffd27a })
+  );
+  bulb.position.set(0.9, 3.4, 25);
+  scene.add(bulb);
+
+  const dockGlow = makeGlow(0xffd27a, 2.6, 0.8);
+  dockGlow.position.set(0.9, 3.4, 25);
+  scene.add(dockGlow);
+
+  const dockLight = new THREE.PointLight(0xffc56b, 8, 12, 2);
+  dockLight.position.set(0.9, 3.4, 25);
+  scene.add(dockLight);
+}
+
+// ---------- 9. rowboat ----------
+function buildBoat() {
+  boat = new THREE.Group();
+  boat.position.set(3.2, 0.15, 23);
+  scene.add(boat);
+
+  const hullGeo = new THREE.SphereGeometry(
+    1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2
+  );
+  const hull = makeMesh(hullGeo, 0xa8482a);
+  hull.material.side = THREE.DoubleSide;
+  hull.scale.set(0.8, 0.6, 1.9);
+  boat.add(hull);
+
+  for (const z of [0.6, -0.6]) {
+    const seat = makeMesh(new THREE.BoxGeometry(1.3, 0.06, 0.3), 0xd9b98a);
+    seat.position.set(0, -0.12, z);
+    boat.add(seat);
+  }
+
+  for (const x of [-0.35, 0.35]) {
+    const oar = makeMesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6), 0xd9b98a);
+    oar.rotation.x = Math.PI / 2;
+    oar.position.set(x, -0.05, 0);
+    boat.add(oar);
+  }
+}
+
+// ---------- 9b. sailboat ----------
+function buildSailboat() {
+  sailboat = new THREE.Group();
+  scene.add(sailboat);
+
+  // hull: bottom half of a sphere, like the rowboat but bigger
+  const hullGeo = new THREE.SphereGeometry(
+    1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2
+  );
+  const hull = makeMesh(hullGeo, 0x3a2a22);
+  hull.material.side = THREE.DoubleSide;
+  hull.scale.set(1.8, 0.7, 4.8);
+  hull.position.y = 0;
+  hull.castShadow = false;
+  sailboat.add(hull);
+
+  const deck = makeMesh(new THREE.BoxGeometry(3.2, 0.12, 9.0), 0x8a6a45);
+  deck.position.y = -0.05;
+  deck.castShadow = false;
+  sailboat.add(deck);
+
+  const mast = makeMesh(new THREE.CylinderGeometry(0.05, 0.05, 5, 6), 0x3a2a22);
+  mast.position.y = 2.5;
+  mast.castShadow = false;
+  sailboat.add(mast);
+
+  // main sail, just behind the mast
+  const mainSail = makeMesh(new THREE.ConeGeometry(1.5, 4.4, 4), 0xf2e8d8);
+  mainSail.position.set(0, 2.9, -0.6);
+  mainSail.scale.x = 0.05;
+  mainSail.castShadow = false;
+  sailboat.add(mainSail);
+
+  // smaller fore sail in front of the mast
+  const foreSail = makeMesh(new THREE.ConeGeometry(0.9, 2.64, 4), 0xf2e8d8);
+  foreSail.position.set(0, 2.2, 0.7);
+  foreSail.scale.x = 0.05;
+  foreSail.castShadow = false;
+  sailboat.add(foreSail);
+
+  // boom along the bottom edge of the main sail
+  const boom = makeMesh(new THREE.CylinderGeometry(0.04, 0.04, 3.2, 6), 0x2b2b30);
+  boom.rotation.x = Math.PI / 2;
+  boom.position.set(0, 0.75, -0.6);
+  boom.castShadow = false;
+  sailboat.add(boom);
+
+  // warm lantern at the top of the mast
+  const mastLantern = makeGlow(0xffc56b, 1.2, 0.9);
+  mastLantern.position.set(0, 5.1, 0);
+  sailboat.add(mastLantern);
+}
+
+// ---------- 10. seagulls ----------
+function buildBirds() {
+  for (let i = 0; i < 5; i++) {
+    const bird = new THREE.Group();
+
+    const body = makeMesh(new THREE.SphereGeometry(0.15, 8, 6), 0xf4f4f4);
+    body.scale.set(1, 1, 2.2);
+    body.castShadow = false;
+    body.receiveShadow = false;
+    bird.add(body);
+
+    const leftPivot = new THREE.Group();
+    const leftWing = makeMesh(new THREE.BoxGeometry(0.9, 0.03, 0.25), 0xf4f4f4);
+    leftWing.position.x = -0.45;
+    leftWing.castShadow = false;
+    leftWing.receiveShadow = false;
+    leftPivot.add(leftWing);
+    bird.add(leftPivot);
+
+    const rightPivot = new THREE.Group();
+    const rightWing = makeMesh(new THREE.BoxGeometry(0.9, 0.03, 0.25), 0xf4f4f4);
+    rightWing.position.x = 0.45;
+    rightWing.castShadow = false;
+    rightWing.receiveShadow = false;
+    rightPivot.add(rightWing);
+    bird.add(rightPivot);
+
+    bird.userData.R = THREE.MathUtils.randFloat(9, 15);
+    bird.userData.H = THREE.MathUtils.randFloat(20, 26);
+    bird.userData.speed = THREE.MathUtils.randFloat(0.25, 0.4);
+    bird.userData.startAngle = Math.random() * Math.PI * 2;
+    bird.userData.leftPivot = leftPivot;
+    bird.userData.rightPivot = rightPivot;
+
+    scene.add(bird);
+    birds.push(bird);
+  }
+}
+
+// ---------- 11. clouds ----------
+function buildClouds() {
+  for (let i = 0; i < 6; i++) {
+    const cloud = new THREE.Group();
+
+    for (let j = 0; j < 5; j++) {
+      const r = THREE.MathUtils.randFloat(3, 6);
+      const puff = makeMesh(new THREE.SphereGeometry(r, 8, 6), 0x8f7fb0, {
+        emissive: 0xff7a5c,
+        emissiveIntensity: 0.25
+      });
+      puff.castShadow = false;
+      puff.receiveShadow = false;
+      puff.position.set(
+        THREE.MathUtils.randFloat(-7, 7),
+        THREE.MathUtils.randFloat(-1, 1),
+        THREE.MathUtils.randFloat(-3, 3)
+      );
+      cloud.add(puff);
+    }
+    cloud.scale.y = 0.55;
+
+    let x, z;
+    do {
+      x = THREE.MathUtils.randFloat(-160, 160);
+      z = THREE.MathUtils.randFloat(-140, 140);
+    } while (Math.abs(x) < 40 && Math.abs(z) < 40);
+
+    cloud.position.set(x, THREE.MathUtils.randFloat(35, 50), z);
+    scene.add(cloud);
+    clouds.push(cloud);
+  }
+
+  const fixedCloudSpots = [
+    [-140, 30, -120],
+    [-60, 42, -170],
+    [-180, 38, -40],
+    [20, 34, -190]
+  ];
+  for (const [x, y, z] of fixedCloudSpots) {
+    const cloud = new THREE.Group();
+    for (let j = 0; j < 5; j++) {
+      const r = THREE.MathUtils.randFloat(3, 6);
+      const puff = makeMesh(new THREE.SphereGeometry(r, 8, 6), 0x8f7fb0, {
+        emissive: 0xff7a5c,
+        emissiveIntensity: 0.25
+      });
+      puff.castShadow = false;
+      puff.receiveShadow = false;
+      puff.position.set(
+        THREE.MathUtils.randFloat(-7, 7),
+        THREE.MathUtils.randFloat(-1, 1),
+        THREE.MathUtils.randFloat(-3, 3)
+      );
+      cloud.add(puff);
+    }
+    cloud.scale.set(2.2, 0.35, 1);
+    cloud.position.set(x, y, z);
+    scene.add(cloud);
+    clouds.push(cloud);
+  }
+}
+
+// ---------- 12. fireflies ----------
+function buildFireflies() {
+  for (let i = 0; i < 30; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = THREE.MathUtils.randFloat(3, 11);
+    const sprite = makeGlow(0xd8ff7a, 0.3, 0.9);
+    sprite.userData.baseX = Math.cos(angle) * radius;
+    sprite.userData.baseY = GROUND + 0.5 + Math.random() * 2;
+    sprite.userData.baseZ = Math.sin(angle) * radius;
+    sprite.userData.phase = Math.random() * 6.28;
+    scene.add(sprite);
+    fireflies.push(sprite);
+  }
+}
+
+// ---------- animation ----------
+function animate() {
+  const delta = clock.getDelta();
+  const time = clock.elapsedTime;
+
+  // sea waves
+  const pos = nearSeaGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const dist = Math.sqrt(x * x + y * y);
+    const fade = Math.max(0, 1 - dist / 150);
+    const z = (Math.sin(x * 0.15 + time * 1.2) * 0.35 +
+               Math.cos(y * 0.12 + time * 0.9) * 0.3) * fade;
+    pos.setZ(i, z);
+  }
+  pos.needsUpdate = true;
+  nearSeaGeo.computeVertexNormals();
+
+  // beam rotation
+  beamPivot.rotation.y += delta * 0.6;
+
+  // chimney smoke
+  for (let i = 0; i < smoke.length; i++) {
+    const p = ((time * 0.8 + (i / 12) * 4) % 4) / 4;
+    const puff = smoke[i];
+    puff.position.set(
+      1.2 + Math.sin(time + i) * 0.15 * p * 4,
+      4.2 + p * 4,
+      0
+    );
+    puff.scale.setScalar(1 + p * 1.5);
+    puff.material.opacity = 0.5 * (1 - p);
+  }
+
+  // tree sway
+  for (let i = 0; i < trees.length; i++) {
+    trees[i].rotation.z = Math.sin(time * 1.5 + i) * 0.03;
+  }
+
+  // boat bob
+  boat.position.y = waveHeight(3.2, 23, time) + 0.4;
+  boat.rotation.z = Math.sin(time * 0.9) * 0.05;
+  boat.rotation.x = Math.cos(time * 0.7) * 0.03;
+
+  // birds
+  for (let i = 0; i < birds.length; i++) {
+    const b = birds[i];
+    const a = b.userData.startAngle + time * b.userData.speed;
+    b.position.set(Math.cos(a) * b.userData.R, b.userData.H, Math.sin(a) * b.userData.R);
+    b.rotation.y = -a;
+    const flap = Math.sin(time * 8 + i) * 0.6;
+    b.userData.leftPivot.rotation.z = flap;
+    b.userData.rightPivot.rotation.z = -flap;
+  }
+
+  // clouds
+  for (const cloud of clouds) {
+    cloud.position.x += delta * 0.6;
+    if (cloud.position.x > 200) cloud.position.x = -200;
+  }
+
+  // foam ring
+  foam.material.opacity = 0.14 + Math.sin(time * 1.2) * 0.08;
+  const foamScale = 1 + Math.sin(time * 1.2) * 0.015;
+  foam.scale.set(foamScale, foamScale, 1);
+
+  // weather vane
+  vane.rotation.y = Math.sin(time * 0.4) * 0.8;
+
+  // fireflies
+  for (const f of fireflies) {
+    const d = f.userData;
+    f.position.set(
+      d.baseX + Math.sin(time * 0.7 + d.phase) * 0.4,
+      d.baseY + Math.sin(time * 1.3 + d.phase) * 0.3,
+      d.baseZ + Math.cos(time * 0.6 + d.phase) * 0.4
+    );
+    f.material.opacity = 0.5 + 0.5 * Math.sin(time * 3 + d.phase);
+  }
+
+  // sailboat circling the island
+  const sa = 3.75 + time * 0.02;
+  const sx = Math.cos(sa) * 60;
+  const sz = Math.sin(sa) * 60;
+  sailboat.position.set(sx, waveHeight(sx, sz, time) + 0.3, sz);
+  sailboat.rotation.y = -sa;
+  sailboat.rotation.z = Math.sin(time * 0.8) * 0.04;
+
+  // twinkling stars: three groups fading at different speeds
+  for (let k = 0; k < starGroups.length; k++) {
+    starGroups[k].material.opacity =
+      0.75 + 0.25 * Math.sin(time * starSpeeds[k] + k * 2.1);
+  }
+
+  // shooting star: one second of every nine
+  const shootT = time % 9;
+  if (shootT < 1) {
+    shootingStar.position.set(
+      -150 + 110 * shootT,
+      220 - 70 * shootT,
+      -250 - 50 * shootT
+    );
+    shootingStar.material.opacity = Math.sin(shootT * Math.PI);
+  } else {
+    shootingStar.material.opacity = 0;
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+setupRenderer();
+buildSky();
+buildLights();
+buildSea();
+buildIsland();
+buildLighthouse();
+buildHouse();
+buildTrees();
+buildPathAndDock();
+buildBoat();
+buildSailboat();
+buildBirds();
+buildClouds();
+buildFireflies();
+renderer.setAnimationLoop(animate);
+</script>
+</body>
+</html>

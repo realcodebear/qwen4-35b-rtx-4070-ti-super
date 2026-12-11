@@ -1,0 +1,44 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 10.
+
+FIRST: read RULES.md in this folder and follow it.
+
+Result of round 9, seen in the pictures. Good and to be kept: the calm outline of the range with no thin points, the car camera with a clear view, the crowns made of small leafy tufts with falling leaves, the stone blocks on the castle, the people with human shape who walk. Finding and fixing the broken falling-leaf mesh on your own was exactly right. Good work.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Three items. Item 1 is a check and comes first.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare the two with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Do not change the shape of the track, the roads, the houses, the train, the water, the people, or the places of the trees.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — CHECK THE FRAME RATE (rule 8)
+At the end of round 9 the tool measured 29 to 31 frames per second in every view. Before round 9 it was 60. In your report you wrote that the triangles went from 4.15 million to 5.83 million and that you could not measure the frame rate.
+It is possible that the low number came from the computer and not from the scene. So measure first: run `node ../look.mjs start air top meadow` and read the numbers.
+- If all four say 58 or more: nothing to do. Say so in the report and go on.
+- If any says less: the scene is too heavy. Bring it back to 58 or more in all four views. Things far from the camera can be drawn more simply than things close to the camera, and things that cannot be seen need not be drawn. But a tree seen from 6 metres must still look as good as it does now in `meadow`, and no tree, person or car may be removed. Measure again after every change and write the numbers in the report.
+
+ITEM 2 — THE MOUNTAINS ARE NOW SMOOTH LOW DOMES
+Pictures: `mountains`, `summits`, `start`.
+The thin points are gone, and that was right. But now the range has lost its character: in `mountains` it is a low line of smooth round hills, like sand dunes with white caps, and in `summits` the slopes are smooth as cloth. You said so yourself in your note.
+Wanted: a real rock mountain range with a calm outline.
+- Height: the tallest summit is again about three times as high as the church tower is tall when both are seen in `mountains`. The other two summits are lower, at different heights.
+- Shape: broad, as now, but made of rock. Each summit has a clear ridge line that runs down from the top on both sides. Between the ridges there are hollows. The upper slopes have steep rock faces, cliffs with ledges, and gullies that run straight down the slope. Below the cliffs there are fans of loose stones, then grass and pines on the foothills.
+- Surface: you see rock when you look at it. Layers, cracks, lighter and darker bands, sharp small edges that catch the sun, shadow in the gullies. Not smooth cloth, not big flat triangles, not vertical streaks.
+- Outline: still no point taller than it is wide. Rugged means many small steps and notches, not thin needles.
+- Snow: on the upper third, lying on the ledges and in the hollows, with dark rock showing on the steep faces.
+- The stream: in `summits` it is a thin white line with breaks in it that runs straight up the mountain like a crack. From far away a mountain stream is almost not visible. Make it follow a gully in a winding line, partly hidden by rock, a little wider at the bottom, with small falls where the rock is steep. Or remove it.
+
+ITEM 3 — THE CARS STILL LOOK LIKE SLABS
+Pictures: `car` and `road`. Take your own picture of two parked cars from 5 metres.
+The camera is good now. The cars are a little rounder but still read as a low block with a smaller block on top, with a flat two-colour roof.
+You listed two faults yourself; fix both, and one more:
+- The wheel arches are a band laid on the side. Make them real: a round opening in the body with the wheel inside it and a dark space behind the wheel.
+- The paint shows a highlight but no sky. Make the paint glossy so the top surfaces are lighter and bluer from the sky and the sides show a soft dark line of the ground.
+- The body from the side: one flowing line from the front bumper over the bonnet, up the leaning windscreen, over the curved roof, down the rear window to the boot and the rear bumper. No step where the cabin meets the body. The glass sits flush in the body, dark, with a light streak of reflection.
+- Each kind of vehicle must be easy to name from its picture: small city car, saloon, estate, van, pickup, bus, tractor.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. No errors in any view. Write the frame rate of `start`, `air`, `top` and `meadow` in the report.
+- Reply with a short list. For each item say one of: done and seen in picture X, or not done, or not sure. Add an honest note where something is only partly done.

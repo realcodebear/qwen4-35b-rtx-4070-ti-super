@@ -1,0 +1,13 @@
+round	minutes	turns	lines	console_errors	slowest_fps	faults_i_listed	faults_repeated	note
+00	39	409	2528	0		6	0	first build, low-poly
+01	33	438	2745	0		5	0	all 6 fixed; realism goal starts
+02	30	400	3365	0		9	2	land, rock; mountains and tunnel rock repeat
+03	12	125	4000	0		12	6	stopped by user halfway
+04	11.4	240	4497	343 (2 views)	31	8	6	PAGE BROKEN: grass wind value empty; tunnel rock full of holes
+05	68 (stopped by user)	?	5232	0	60	11	1	first round with RULES.md + look.mjs mid-way: crash, rock holes, slab squares, snow, reflections, trees fixed; mountains still cones
+06	45.8	697	5297	0	60	5	1	track loop + connected range + grass + spray done; pale patch claimed done but not; range front is a flat streaked wall
+07	70.9	884	6807	0	60	4	1	houses with life + vintage steam train + follow cameras done; pale patch gone; range has foothills. New: needle summits, loose flat pieces where the pole was, torn waterfall edge
+08	81.5	929	8441	0	60	4	1	502 trees in real woods + roads, 13 vehicles, level crossing + soft waterfall + round tunnel arch done. Summits now clusters of thin spikes, some loose flat pieces left; cars blocky, car camera blocked by a wall; people and castle plain
+09	111.2	1202	9513	0	29	5	1	broad summits, car camera clear, leafy tufts, stone castle, human-shaped walking people done. fps read 29-31 in ALL views but Mac was at 6% battery (may be the low-battery cap; triangles 4.15M -> 5.83M) - re-measure on mains. Mountains now smooth low domes; cars still slab-like
+10	32.9	495	9521	0	40	3	1	on mains: Qwen measured 59-61 fps, my end score 40-61 (start 40, coach 41) so scene is at the edge; mountains tall and rugged again but snow almost gone and slopes smooth; wheel arches + glossy paint done; car camera blocked by a wall again. Missed by me since round 6: two stray beams from rail bridge ends to NW track point (user found them)
+11	93.8	1010	9920	0	60	6	1	both stray beams gone (cause: bedRun box stretched from bridge to far track point); snow back; triangles 5.57M -> 2.86M, 60-61 fps all views; car camera clear. Still: rock faces = vertical paint streaks (3rd time), car rear wheel sunk in road, train camera inside a tree, ballast bank a wide smooth ramp, see-through dark band over west road, castle hill bare lump

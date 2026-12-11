@@ -1,0 +1,60 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 12.
+
+FIRST: read RULES.md in this folder and follow it.
+
+Result of round 11, seen in the pictures. Good and to be kept: both grey beams are gone and the bridge is whole. The snow is back on the summits and reads from far away. The triangles went from 5.57 million to 2.86 million with no loss anyone can point at, and every view holds 60 or 61 frames per second. Your honest notes on the rock and on the ballast bank were correct and useful. Good work.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Six items, the oldest fault first.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare the two with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Keep the frame rate. `start` must stay under 3.5 million triangles and at 60 frames per second.
+- Do not change the track, the houses, the train, the water, the people, the snow, or the places of the trees, unless an item says so.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — THE MOUNTAIN FACES LOOK LIKE WET PAINT RUN DOWN A WALL (third time)
+Pictures: `summits`, `tunnel`, `coach`, `town`.
+In all four pictures the rock face behind the town is covered in long soft vertical streaks, brown, ochre and grey, each one running from the top of the face to the bottom without a break, like paint that has run down a wall or like a blurred curtain. In `summits` the whole slope is smooth and soft, with no hard edge anywhere. You said yourself that the vertical flutes carry most of the contrast and that you could not fix it without touching the outline.
+This time you may change the shape of the faces, and the outline against the sky may change a little, as long as the three summits stay as tall and as broad as now and no needles or thin spikes come back.
+Wanted, seen in `summits` and `tunnel`:
+- No streak runs unbroken down a face. No line on the rock is longer from top to bottom than about a tenth of the height of the face.
+- The rock is broken into blocks: flat hard faces that meet at sharp edges, each face one clear tone, lit faces pale, shaded faces dark. The size of the blocks is mixed, a few as big as a house, many as big as a car.
+- Ledges run across the face, every one with a bright top and a dark line of shadow under it. Some carry grass or snow.
+- The coloured layers of rock that you already made run across the face at a slight tilt and are easy to see from the town.
+- At the foot of each face lies a slope of fallen stones, pale and rough.
+In `coach` and `town` the face behind the roofs must read as a cliff of rock at first glance, not as a curtain.
+
+ITEM 2 — THE CAR IS SUNK INTO THE ROAD
+Pictures: `car`, and `car t=10`, `car t=20`, `car t=30`, `car t=50`.
+The camera is clear now. But in `car` the back wheel of the red car is half buried in the road and the front wheel stands on it, so the car hangs nose up. Also in `car`, a tree trunk grows up through the flat roof of the small building with the two red pumps, right in front of its door.
+Wanted: in all five pictures all four wheels of the car stand on the road surface, the tyres just touch it, none is sunk and none floats, also on the slope up to the level crossing and on the bridge. The same holds for every other car and van, moving or parked: check three of them with your own close pictures. The tree by the pumps stands beside the building, not in it. Then look in `top` for any other tree that stands in a house, on a road or on the track, and move it to the nearest free grass.
+
+ITEM 3 — THE TRAIN CAMERA LOOKS INTO A TREE
+Pictures: `train`, and `train t=10`, `train t=20`, `train t=30`, `train t=50`.
+In `train` the left half of the picture is filled with the leaves of one tree that stands between the camera and the engine. The leaves are large flat diamond cards, each about as big as the cab window of the engine.
+Wanted: in every one of the five pictures the whole engine and its tender are seen from the side with nothing between the camera and them, the same rule you made work for the car. Say in the report what you saw in each of the five.
+And for the trees close to any camera: a leaf is small. In `train`, `meadow` and `houses` no single leaf card is wider than a quarter of a house window. A close tree shows hundreds of small leaves in clumps, with gaps where sky and branches show through, not a few dozen big cards. Trees far away stay as cheap as they are now.
+
+ITEM 4 — THE BALLAST BANK IS A WIDE SMOOTH RAMP
+Pictures: `road`, `meadow`, `tunnel`.
+The bank under the track that came back in round 11 is right to have, but it does not look like ballast. In all three pictures it is a wide, perfectly smooth band, pale beige or grey, wider than a road, with a clean sharp edge against the grass. It looks like a concrete ramp.
+Wanted: a low bed of crushed grey stone. It is only a little wider than the sleepers, about one metre past the sleeper ends on each side, and no higher than half a metre. Its surface is rough: single stones can be seen from the `meadow` camera, lighter and darker grey with some rust brown between the rails. The edge against the grass is uneven, with loose stones scattered on the grass and tufts of grass and weeds growing into the stones. The sleepers lie bedded in the stones, not on top of a smooth sheet.
+
+ITEM 5 — A DARK SEE-THROUGH BAND LIES OVER THE WEST ROAD
+Pictures: `westtown`, `top`.
+In `westtown`, west of the river, there are two grey curved bands, one inside the other. The outer one is a road and leads to the parking place by the lake. The inner one is darker, the grass shows through it, it crosses the first one, runs past the three houses by the mill and stops dead at the river bank with no bridge. The outer road also ends in a blunt square end on the grass next to the parking place.
+Wanted: every road is one solid surface of the same asphalt, with clean edges and a thin strip of gravel or kerb along them. No band that lets the grass show through. No road stops at the water without a bridge, and no road ends in a square cut on the grass: it either joins another road, or ends in a parking place, a yard or a turning circle. If the inner band is a shadow or a leftover, remove it and say what it was.
+
+ITEM 6 — THE CASTLE HILL IS A BARE GREEN LUMP
+Pictures: `hill`, `castle`.
+The castle is good now: stone blocks, gate, towers. But in `hill` the hill under it is a smooth green dome like an upturned bowl. Loose clumps of leaves lie flat on the grass with no trunk or stem under them, and a few grey boulders are scattered about. Nothing leads up to the gate.
+Wanted: a hill that belongs to the castle. A stony cart track winds up from the road at the foot to the gate, with a low stone wall on its outer side. Grey rock breaks through the grass in several places, steeper and craggy right under the castle walls. Every bush has stems and stands upright; nothing made of leaves lies flat on the ground. A few small trees and dark bushes on the lower slope. The grass on the hill has the same tufts as the meadow.
+Small extra, same item: the signs in the scene are blank white boards. The name board on the station platform reads AUTUMN VALLEY, and the two signs by the pumps carry a short word or a price, in drawn letters.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. No errors in any view.
+- Do the rule 13 check on `top` and `air`.
+- Report the triangles in `start` and the frame rate of `start`, `air` and `coach`.
+- Reply with a short list. For each item say one of: done and seen in picture X, or not done, or not sure. Add an honest note where something is only partly done.

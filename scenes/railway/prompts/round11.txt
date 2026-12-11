@@ -1,0 +1,45 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 11.
+
+FIRST: read RULES.md in this folder and follow it. There is one new rule at the end, rule 13. There is one new picture view: `westtown` (straight down on the west of the town: the mill, the lake road and the parking place).
+
+Result of round 10, seen in the pictures. Good and to be kept: the mountains are tall and rugged again with a calm outline and clear ridges, the wheels now sit in real openings, the paint is glossy and the glass is dark and flush. Your note that the slopes still read softer than rock was correct and useful. Good work.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Four items. Item 1 was found by the owner of the scene and comes first.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare the two with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Do not change the shape of the track, the roads, the houses, the train, the water, the people, the outline of the mountains, or the places of the trees.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — TWO LONG GREY BEAMS CUT ACROSS THE TOWN
+Pictures: `westtown`, `top`, `river`.
+In `westtown` you see two dead straight grey beams, about one metre high and one metre wide. In `top` you can follow them over their whole length: each one starts at one end of the railway bridge over the river in the south, and both run north-west in straight lines, right across the town, to one and the same point on the railway track north-west of the lake. Together they make a long thin V. They pass through houses, over the mill road, along the river bank past the mill wheel, and through the parked cars at the lake parking place. Cars drive through them.
+They are not a road, a wall or a path. Nothing was ever asked for there. They have been there since round 6, the round in which the track changed from a circle to an irregular loop, so most likely some part that belongs to the railway bridge or to the track is being stretched from the bridge to a far point of the loop.
+Wanted: both beams gone completely, over their whole length. The railway bridge itself stays and still looks complete at both ends: check it with your own close picture of each end of the bridge. Nothing else disappears.
+Then do what rule 13 says: look at `top` and `air` for any other long straight line or sheet that is not a rail or a road, and remove it too.
+
+ITEM 2 — THE CAR CAMERA IS BEHIND A WALL AGAIN (second time)
+Pictures: `car`, and `car t=10`, `car t=20`, `car t=30`, `car t=50`.
+In `car` at the end of round 10 the right half of the picture is a beige house wall, two blank road signs stand in front of the car, and the car is small and half hidden. In round 9 you tested sixteen places round the car, but the test missed this wall and these signs.
+Wanted: in every one of the five pictures the whole car is seen from the side, it fills about a third of the width of the picture, and nothing at all is between the camera and the car: no wall, no sign, no pole, no tree, no other car. If no clear place exists at ground height at some moment, the camera goes higher and looks down on the car. Do not finish this item until all five pictures pass. Say in the report what you saw in each of the five.
+
+ITEM 3 — THE SNOW IS GONE AND THE SLOPES ARE SMOOTH
+Pictures: `mountains`, `summits`, `start`.
+- Snow. In `mountains` the three summits are bare brown rock with only a few tiny white specks at the very tips. Wanted: snow on the upper third of each summit, clearly white from far away in `mountains` and in `start`. It lies thick on the ledges, in the hollows and on the gentler slopes, and thin or not at all on the steep faces, so dark rock shows through in streaks. The lower edge of the snow is ragged and sits a little lower in the shaded gullies than on the sunny ridges. Snow in sun is bright white, snow in shade is pale blue.
+- Rock. In `summits` the slopes are smooth like folded cloth, with long soft vertical folds, all one brown. You described this yourself. Wanted: when you look at a slope from 30 metres you see rock. Bands of layers that run across the slope at a slight tilt, lighter and darker, some grey, some ochre, some rust. Short cracks. Small ledges that catch light on top and throw a thin shadow below. Patches of dark lichen and of grass on the ledges low down. Loose stones at the foot. The fine grain must be visible on the sunny faces too, not only in shade: if light and shading alone cannot show it there, put the difference into the colour of the rock itself.
+- Do not change the outline of the range against the sky. It is right now.
+
+ITEM 4 — THE SCENE IS AT THE EDGE OF TOO HEAVY
+Pictures: none; this is measured.
+You measured 59 to 61 frames per second in round 10. The run made right after you finished measured 40 in `start`, 41 in `coach`, 50 in `fall`, 52 to 56 in several others, and 60 only in the close views. In round 8 every view held 60 or 61. Since then the triangles went from about 4 million to almost 6 million. So the scene has no room left, and a small change in the computer pushes it under.
+Wanted: room to spare. Bring the number of triangles drawn in `start` back under 3.5 million, without a visible loss.
+- What is far from the camera can be simpler than what is close. What is hidden or behind the camera need not be drawn. Many copies of one thing can share their work.
+- A tree seen from 6 metres must still look as it does now in `meadow`. From the starting camera the woods must still look like woods with a closed roof of leaves. No tree, person, car or house may be removed.
+- Take `start`, `air` and `meadow` before and after and compare them: you should not be able to point at a difference.
+- Write in the report: triangles and draw calls in `start` before and after, and the frame rate of `start`, `air`, `top`, `coach` and `meadow` measured three times each.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. No errors in any view.
+- Reply with a short list. For each item say one of: done and seen in picture X, or not done, or not sure. Add an honest note where something is only partly done.

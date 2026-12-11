@@ -1,0 +1,69 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 6.
+
+FIRST: read RULES.md in this folder and follow it. It tells you how to take pictures of your own work with `node ../look.mjs`. There is a new view called `top` that looks straight down on the whole slab.
+
+Result of round 5, seen in the pictures. Good and to be kept: the page runs with no errors at 60 frames per second, the big rock is closed and solid, the cut sides of the slab are smooth layers with no squares, the snow reaches lower, the lake reflects the rock and the waterfall, and the autumn trees now have trunks, branches and crowns of small leaf clusters. Good work. Looking at your own pictures clearly helped. Keep doing it.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Five items. Items 1 and 2 are big and change the layout. Do item 1 completely, with pictures, before you start item 2.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare it with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — THE RAILWAY LOOP MUST NOT BE A PERFECT CIRCLE
+Picture to judge it: `top`. Also `node ../look.mjs top t=5`, `t=25` and `t=45` to see the train at three places.
+
+What is wrong now: seen from above, the track is a perfect circle around the town, like a ring drawn with a compass. No real railway looks like that.
+
+What it must be: one closed loop with an irregular, natural shape. Long gentle curves, two or three tighter bends, and two nearly straight stretches. Its distance from the middle of the slab changes all the way round, somewhere between about 40 and 75 metres. No two quarters of the loop look alike. No bend is so tight that the train looks like it is turning on the spot.
+
+What must stay true:
+- The loop still goes round the town and the lake.
+- It still passes through the tunnel in the big rock on the north side, on a nearly straight stretch, and the two tunnel mouths sit exactly where the track enters and leaves the rock.
+- It still crosses the river on its bridge, and the bridge sits exactly under the track.
+- The station platform stands beside a straight stretch that is at least as long as the train.
+- It stays in front of the mountains, well inside the edge of the slab, and does not run through a building, a field, the lake or the castle hill. Move small things out of the way if you must.
+
+Everything that belongs to the track follows the new shape: both rails, the sleepers at an even spacing, the gravel bed, the bridge, the tunnel mouths, the platform, signals, fences and lamps beside the line. No tree stands within 6 metres of the track.
+
+The train follows the new shape too: the engine and every coach sit on the rails all the way round, each one turned along the track where it stands, the gaps between coaches stay the same, the speed along the track is steady, and the train still slows down, stops at the platform and starts again.
+
+Done means: in `top` the loop is clearly not a circle, the rails form one unbroken closed line, and in the three pictures at different times the train is on the rails each time.
+
+ITEM 2 — ONE CONNECTED MOUNTAIN RANGE, NOT THREE SEPARATE CONES
+Pictures to judge it: `mountains`, `top`, `start`.
+
+What is wrong now: there are three separate pointed cones. Each stands alone on a round base, and flat meadow runs between them. In `top` you can see three round footprints. In `mountains` the skyline drops to the ground between the peaks.
+
+What it must be: one mountain range that runs along the whole north side of the slab, from the west edge to the east edge, as one body of rock.
+- One long uneven ridge line with three main summits of different heights, and some smaller tops between them.
+- Between the summits the ridge dips into saddles, but only to about half the height of the summits. The skyline never comes down to the meadow.
+- Each summit is lopsided: one side steep, the other long and gentle. Not a cone, not a spike.
+- Side ridges run down from the main ridge toward the valley, with gullies between them, and low foothills fade into the meadow.
+- Seen from above the footprint is long and irregular, much wider from west to east than from north to south. No round bases.
+- The big rock with the tunnel is the end of one of these side ridges, joined to the range behind it. It is not a block standing alone.
+- Keep the look you already have on the rock: natural tones, scree, snow on about the upper third with a ragged edge and tongues in the gullies. Put the pines back on the lower slopes and foothills of the new range.
+- The railway is not buried: outside the tunnel, the track runs on open ground in front of the foothills.
+
+Done means: in `mountains` there is one continuous skyline with three summits and saddles between them, and in `top` there are no round footprints.
+
+ITEM 3 — GRASS TUFTS ARE FAR TOO BIG
+Picture: `meadow`.
+What is wrong now: the grass tufts are huge, broad, bright yellow-green blades, as tall as the edge of the station platform. They look like big spiky garden plants, not grass.
+What it must be: fine short grass. Thin blades, ankle to shin high for a person, many more of them, in greens that blend with the ground, with a few taller dry stalks here and there. From the starting camera the meadow must look like a soft field, not a field of spikes.
+
+ITEM 4 — PALE PATCH BEHIND THE WATERFALL
+Picture: `fall`.
+What is wrong now: around the waterfall into the lake, the rock has a pale, jagged, cut-out patch that is lighter than the rest of the rock, like torn paper.
+What it must be: rock that is wet is darker and a little shiny, not paler. A dark wet band behind and beside the falling water, with green moss at its edges, fading softly into the dry rock.
+
+ITEM 5 — MIST AT THE WATERFALL
+Picture: `fall`.
+What is wrong now: left and right of the fall there are flat grey smears hanging in the air.
+What it must be: soft white spray that rises where the water hits the lake, thickest at the foot of the fall, thinning out upward and to the sides, slowly moving.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. It must say no errors in every view, and the slowest view must not be slower than before you started.
+- Reply with a short list. For each of the five items say one of: done and seen in picture X, or not done, or not sure.

@@ -1,0 +1,98 @@
+A base q4 kv, no spec        prose read  3303 tok @   584.0/s | write  350 tok @   46.7/s |  13.1 s
+A base q4 kv, no spec        code  read  3316 tok @   584.9/s | write  350 tok @   47.7/s |  13.0 s
+B f16 kv, no spec            prose read  3302 tok @   621.5/s | write  350 tok @   47.2/s |  12.7 s
+B f16 kv, no spec            code  read  3315 tok @   629.0/s | write  350 tok @   48.4/s |  12.5 s
+C q4 kv + ngram-mod          prose read  3304 tok @   583.7/s | write  350 tok @   46.4/s |  13.2 s
+C q4 kv + ngram-mod          code  read  3317 tok @   584.6/s | write  350 tok @   48.2/s |  12.9 s
+D q4 kv + draft-mtp          prose read  3304 tok @   536.6/s | write  350 tok @   35.8/s |  15.9 s draft 143/615
+D q4 kv + draft-mtp          code  read  3317 tok @   541.6/s | write  350 tok @   52.0/s |  12.8 s draft 203/437
+E q8 kv, no spec             prose read  3303 tok @   574.9/s | write  350 tok @   46.6/s |  13.3 s
+E q8 kv, no spec             code  read  3316 tok @   588.4/s | write  350 tok @   48.3/s |  12.9 s
+F table on internal disk     prose read  3303 tok @   580.6/s | write  350 tok @   47.4/s |  13.1 s
+F table on internal disk     code  read  3316 tok @   583.8/s | write  350 tok @   49.3/s |  12.8 s
+   disk during run: internal 1375 reads/s 45.01 MB/s | external 0 reads/s
+F again                      prose read  3304 tok @   583.7/s | write  350 tok @   48.9/s |  12.8 s
+F again                      code  read  3317 tok @   583.8/s | write  350 tok @   48.8/s |  12.8 s
+G + draft-mtp                prose read  3303 tok @   539.5/s | write  350 tok @   40.6/s |  14.7 s draft 154/584
+G + draft-mtp                code  read  3316 tok @   540.2/s | write  350 tok @   59.9/s |  12.0 s draft 218/392
+   GPU during write: "Device Utilization %"=99
+H mtp n-max 2                prose read  3303 tok @   543.2/s | write  350 tok @   44.5/s |  13.9 s draft 142/412
+H mtp n-max 2                code  read  3316 tok @   536.2/s | write  350 tok @   64.6/s |  11.6 s draft 207/282
+I mtp n-max 1                prose read  3303 tok @   538.8/s | write  350 tok @   52.5/s |  12.8 s draft 133/215
+I mtp n-max 1                code  read  3316 tok @   540.6/s | write  350 tok @   62.2/s |  11.7 s draft 167/182
+J mtp n3 p-min 0.6           prose read  3304 tok @   541.3/s | write  350 tok @   47.0/s |  13.5 s draft 115/154
+J mtp n3 p-min 0.6           code  read  3317 tok @   540.9/s | write  350 tok @   58.3/s |  12.1 s draft 192/241
+K mtp n3 p-min 0.8           prose read  3303 tok @   541.4/s | write  350 tok @   44.3/s |  14.0 s draft 68/72
+K mtp n3 p-min 0.8           code  read  3316 tok @   540.1/s | write  350 tok @   54.2/s |  12.6 s draft 168/202
+L mtp n5 p-min 0.8           prose read  3303 tok @   541.2/s | write  350 tok @   45.0/s |  13.9 s draft 80/92
+L mtp n5 p-min 0.8           code  read  3316 tok @   541.5/s | write  350 tok @   57.7/s |  12.2 s draft 184/204
+M no guess-ahead             prose read  3287 tok @   585.7/s | write  350 tok @   48.9/s |  12.8 s
+M no guess-ahead             code  read  3300 tok @   585.6/s | write  350 tok @   49.0/s |  12.8 s
+N mtp n1                     prose read  3287 tok @   540.4/s | write  350 tok @   53.0/s |  12.7 s draft 136/213
+N mtp n1                     code  read  3300 tok @   542.6/s | write  350 tok @   61.1/s |  11.8 s draft 163/186
+O mtp n2                     prose read  3287 tok @   542.4/s | write  350 tok @   48.1/s |  13.3 s draft 158/381
+O mtp n2                     code  read  3300 tok @   543.2/s | write  350 tok @   63.1/s |  11.6 s draft 203/292
+P mtp n2 + ngram-mod         prose read  3287 tok @   542.7/s | write  350 tok @   48.6/s |  13.3 s draft 158/381
+P mtp n2 + ngram-mod         code  read  3300 tok @   542.4/s | write  350 tok @   63.6/s |  11.6 s draft 203/292
+Q mtp n1, ub 2048            prose read  3287 tok @   554.5/s | write  350 tok @   53.2/s |  12.5 s draft 136/213
+Q mtp n1, ub 2048            code  read  3300 tok @   570.0/s | write  350 tok @   61.2/s |  11.5 s draft 163/186
+R mtp n1, 4 threads          prose read  3287 tok @   546.4/s | write  350 tok @   53.5/s |  12.5 s draft 136/213
+R mtp n1, 4 threads          code  read  3300 tok @   546.6/s | write  350 tok @   61.4/s |  11.7 s draft 163/186
+S f16 kv, mtp n1, ub2048     prose read  3287 tok @   618.2/s | write  350 tok @   52.1/s |  12.0 s draft 129/220
+S f16 kv, mtp n1, ub2048     code  read  3300 tok @   613.7/s | write  350 tok @   61.0/s |  11.1 s draft 161/187
+T same, flash-attn off       prose read  3287 tok @   127.7/s | write  350 tok @    9.2/s |  63.9 s draft 127/221
+T same, flash-attn off       code  read  3300 tok @   123.8/s | write  350 tok @    8.3/s |  68.9 s draft 162/186
+U f16 kv, mtp n1, ub4096     prose read  3287 tok @   594.8/s | write  350 tok @   52.0/s |  12.3 s draft 129/220
+U f16 kv, mtp n1, ub4096     code  read  3300 tok @   604.3/s | write  350 tok @   60.7/s |  11.2 s draft 161/187
+V f16 kv, no guess, ub2048   prose read  3287 tok @   672.3/s | write  350 tok @   49.3/s |  12.0 s
+V f16 kv, no guess, ub2048   code  read  3300 tok @   670.6/s | write  350 tok @   49.5/s |  12.0 s
+W 64k ctx, f16 kv            prose read  3287 tok @   596.9/s | write  350 tok @   44.2/s |  13.4 s draft 128/221
+W 64k ctx, f16 kv            code  read  3300 tok @   561.5/s | write  350 tok @   51.8/s |  12.6 s draft 162/186
+   server 13.6 GB, compressed 2.2 GB, swap used 1982.75M
+X 128k ctx, f16 kv           prose read  3287 tok @   195.4/s | write  350 tok @   30.4/s |  28.3 s draft 135/213
+X 128k ctx, f16 kv           code  read  3300 tok @   204.2/s | write  350 tok @   22.7/s |  31.5 s draft 164/184
+   server 4.5 GB, compressed 3.0 GB, swap used 1974.75M
+Y 128k ctx, q8 kv            prose read  3287 tok @   359.1/s | write  350 tok @   39.9/s |  17.9 s draft 124/225
+Y 128k ctx, q8 kv            code  read  3300 tok @   380.6/s | write  350 tok @   44.6/s |  16.5 s draft 166/182
+   server 12.9 GB, compressed 2.7 GB, swap used 1974.75M
+Z 262k ctx, q4 kv            prose read  3287 tok @   194.6/s | write  350 tok @   20.8/s |  33.7 s draft 135/214
+Z 262k ctx, q4 kv            code  read  3300 tok @   172.9/s | write  350 tok @   15.3/s |  41.9 s draft 164/185
+   server 6.3 GB, compressed 3.0 GB, swap used 1992.00M
+a 32k ctx, f16 kv (ref)      prose read  3287 tok @   611.7/s | write  350 tok @   51.9/s |  12.1 s draft 129/220
+a 32k ctx, f16 kv (ref)      code  read  3300 tok @   617.0/s | write  350 tok @   60.7/s |  11.1 s draft 161/187
+b 64k ctx, q8 kv             prose read  3287 tok @   578.8/s | write  350 tok @   52.1/s |  12.4 s draft 132/217
+b 64k ctx, q8 kv             code  read  3300 tok @   576.3/s | write  350 tok @   61.8/s |  11.4 s draft 165/183
+c 64k ctx, q4 kv             prose read  3287 tok @   575.0/s | write  350 tok @   53.0/s |  12.3 s draft 136/213
+c 64k ctx, q4 kv             code  read  3300 tok @   572.8/s | write  350 tok @   61.1/s |  11.5 s draft 163/186
+d 98k ctx, q4 kv             prose read  3287 tok @   562.9/s | write  350 tok @   45.7/s |  13.5 s draft 136/213
+d 98k ctx, q4 kv             code  read  3300 tok @   557.4/s | write  350 tok @   52.2/s |  12.6 s draft 164/185
+e 128k ctx, q4 kv            prose read  3287 tok @   506.7/s | write  350 tok @   46.4/s |  14.0 s draft 135/214
+e 128k ctx, q4 kv            code  read  3300 tok @   515.9/s | write  350 tok @   53.4/s |  12.9 s draft 163/186
+1 dflash2 Q8 drafter, auto   prose read  3287 tok @   587.5/s | write  350 tok @   16.5/s |  26.8 s draft 137/630
+1 dflash2 Q8 drafter, auto   code  read  3300 tok @   576.8/s | write  350 tok @   23.6/s |  20.5 s draft 206/424
+     log: 0.00.332.856 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+     log: 0.03.418.827 I common_speculative_init_result: loading draft model '~/models/qwen4/dflash2/dflash2-Qwen4-35B-A3B-Q8_0.gguf'
+     log: 0.03.692.935 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+     log: 0.03.692.936 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+     log: 0.03.692.936 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5
+     log: 0.03.692.998 I init: DFlash target features via device buffer
+     log: 0.06.922.239 I slot print_timing: id  0 | task 0 | draft acceptance = 0.61905 (   13 accepted /    21 generated), mean len =  2.86
+     log: 0.33.762.315 I slot print_timing: id  0 | task 11 | draft acceptance = 0.21746 (  137 accepted /   630 generated), mean len =  1.65
+2 dflash2 Q8, n-max 4        prose read  3287 tok @   588.1/s | write  350 tok @   16.7/s |  26.5 s draft 137/838
+2 dflash2 Q8, n-max 4        code  read  3300 tok @   592.8/s | write  350 tok @   25.8/s |  19.1 s draft 217/524
+3 dflash2 Q8, n-max 8        prose read  3287 tok @   576.6/s | write  350 tok @   14.1/s |  30.5 s draft 132/1498
+3 dflash2 Q8, n-max 8        code  read  3300 tok @   593.2/s | write  350 tok @   23.7/s |  20.3 s draft 222/879
+4 dflash2 Q8, n-max 15       prose read  3287 tok @   580.4/s | write  350 tok @   13.1/s |  32.3 s draft 132/1498
+4 dflash2 Q8, n-max 15       code  read  3300 tok @   588.8/s | write  350 tok @   21.6/s |  21.8 s draft 222/879
+5 Q8 drafter, ngld all, n3   prose read  3287 tok @   316.1/s | write  350 tok @    6.6/s |  63.0 s draft 137/630
+5 Q8 drafter, ngld all, n3   code  read  3300 tok @   582.8/s | write  350 tok @   21.3/s |  22.0 s draft 206/424
+6 BF16 drafter, n3           prose read  3287 tok @   591.9/s | write  350 tok @   10.9/s |  37.7 s draft 137/630
+6 BF16 drafter, n3           code  read  3300 tok @   588.2/s | write  350 tok @   18.1/s |  24.9 s draft 210/412
+7 BF16, n3, p-min 0.7        prose read  3287 tok @   568.9/s | write  350 tok @    9.9/s |  41.2 s draft 69/101
+7 BF16, n3, p-min 0.7        code  read  3300 tok @   591.7/s | write  350 tok @   16.6/s |  26.6 s draft 178/234
+8 BF16, n7, p-min 0.9        prose read  3287 tok @   558.9/s | write  350 tok @    5.0/s |  76.3 s draft 28/32
+8 BF16, n7, p-min 0.9        code  read  3300 tok @   467.4/s | write  350 tok @    5.5/s |  70.7 s draft 147/178
+9 BF16, n3, p0.7, 32k ctx    prose read  3287 tok @   528.0/s | write  350 tok @    5.3/s |  72.4 s draft 67/82
+9 BF16, n3, p0.7, 32k ctx    code  read  3300 tok @   515.8/s | write  350 tok @    7.1/s |  55.4 s draft 168/234
+10 BF16, n1, 32k ctx         prose read  3287 tok @   592.7/s | write  350 tok @   42.3/s |  13.8 s draft 104/244
+10 BF16, n1, 32k ctx         code  read  3300 tok @   641.8/s | write  350 tok @   51.1/s |  12.0 s draft 146/202

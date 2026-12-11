@@ -1,0 +1,59 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 8.
+
+FIRST: read RULES.md in this folder and follow it. There are three new picture views: `air` (the town, roads and woods together from the air), `summits` (the summits and the rock above the tunnel, close) and `car` (only works after you do the first step of item 2). The `river` view now looks from above the roofs.
+
+Result of round 7, seen in the pictures. Good and to be kept: the houses now have character (windows with shutters and warm light, doors, tiled roofs, chimney smoke, timber frames, the market, the fountain, people), the steam engine with brass bands, red spoked wheels and tender, the wooden coaches with rounded windows and gold lettering, the two follow cameras, the dark wet rock behind the waterfall (the pale patch is really gone this time), the foothills at the foot of the range. No errors, 60 frames per second. This was the best round so far. Good work.
+
+The goal is still a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Four items. Items 1 and 2 are the big ones and come from the owner of the scene. Finish item 1, with pictures, before you start item 2.
+- For every item: take the named picture BEFORE, look at it, make the change, take it AFTER, and compare the two with the words below.
+- Run `node ../look.mjs start top` after every item. It must say no errors before you go on.
+- Do not change the shape of the track, the houses, the train, the lake or the river.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+
+ITEM 1 — FOUR TIMES MORE AUTUMN TREES
+Pictures to judge it: `top`, `air` and `start`. Take your own low picture from inside a wood too, at eye height.
+Now: about a hundred autumn trees stand in a few thin patches, each tree far from the next, with a lot of empty grass. In `top` the land looks bare.
+Wanted: about four hundred autumn trees, about four times as many as now. Count them and say the number in your report.
+- Real woods, not the same patches made denser. Two or three big woods with an uneven outline, where the crowns touch and overlap so that from the air you see a closed roof of leaves and almost no grass between them. Smaller groves of five to fifteen trees. A few single trees in the open meadow. Lines of trees along the river banks and along the roads of item 2.
+- Inside a wood, at eye height, you see trunk behind trunk, shade on the ground, fallen leaves in the autumn colours on the ground, some bushes and young small trees at the edges.
+- Mixed: different heights (some twice as tall as others), different crown shapes, different leaning, and all the autumn colours mixed together (deep red, orange, gold, yellow, brown, a few still green). No two neighbours the same. No rows, no grid, no even spacing.
+- Keep the look of the trees you have now (trunk, branches, clusters of leaves). Do not swap them for simpler shapes that look worse close up.
+- No tree on the track, in the river, in the lake, on a road, inside a house, on the fields or in the sheep pen. Keep the view from the starting camera to the town open.
+- The frame rate must stay where it is now. Check it with `node ../look.mjs start air top` after the trees are in. If it drops, find a way to draw many trees cheaply and check again.
+
+ITEM 2 — NORMAL ROADS WITH CARS
+Pictures to judge it: `top`, `air`, `town`, and `car`.
+First step: add one more reviewer camera to the page, the same way as `?view=train`: `?view=car` follows one moving car from the side and a little above, about 9 metres away, so the whole car and the road under it are in the picture. Then `node ../look.mjs car` works.
+Now: there are no roads for cars and no cars. Only a grey path by the river.
+Wanted: a normal paved road network, like in a real valley town, and cars that drive on it.
+The roads:
+- Dark grey asphalt, two lanes, with a broken white line down the middle, a thin solid line at each edge, and a narrow gravel or grass shoulder. The asphalt has fine grain and a few lighter repaired patches. It is not a flat strip of one colour.
+- The road lies on the ground and follows its shape. It does not float above the grass and does not sink under it. No grass grows through it.
+- The roads curve gently. No sharp corners, no perfectly straight long lines. In `top` the road network looks drawn by a river, not by a ruler.
+- One main road comes in from the west edge of the land, passes the foot of the castle hill, crosses the river on its own stone road bridge with low stone walls, goes through the town past the square and the station, and goes on east to the farm. Side roads branch off: one up to the castle gate, one to the mill, one to the lake shore ending in a small parking place.
+- Where a road meets another road there is a proper junction with rounded corners. In the town the road has pavements with kerbs, and a zebra crossing near the square.
+- Where a road crosses the railway there is a level crossing: boards between the rails, red and white barriers, and red warning lights. The barriers come down and the lights blink before the train arrives, and go up after the last coach has passed.
+- Road furniture, in small numbers: a few road signs, street lamps along the town road, a bus stop with a shelter, a petrol pump or a small garage if there is room.
+The cars:
+- About twelve vehicles: ordinary cars in different colours and shapes (small car, saloon, estate), one delivery van, one pickup, one tractor near the farm, one bus. About eight of them drive; the others are parked by the houses, at the station and at the lake parking place.
+- A car is not a box. It has a rounded body with a bonnet, a roof and a boot, glass windows you can see into a little, four wheels with tyres and rims that turn, wheel arches, headlights, red tail lights, mirrors, bumpers, number plates, door lines. Shiny paint that shows the sky.
+- Cars drive in their lane, all on the same side of the road, at a calm town speed, slower in the curves. They turn with the road, the front wheels steer. They stand on the road with all four wheels: not above it, not in it.
+- Cars never drive through each other, through a house, through the train or through the water. A car behind a slower car slows down. Cars stop and wait in a line at the level crossing while the barriers are down, and drive on when they go up. Check this with pictures at a time when the train is on the crossing.
+- At a junction or at the end of a road a car turns and goes on. No car drives off the land or vanishes.
+
+ITEM 3 — THE SUMMITS ARE NEEDLES, AND LOOSE FLAT PIECES STICK OUT OF THE ROCK
+Pictures: `summits`, `mountains` and `tunnel`.
+- The three summits are thin needles, like sharpened pencils, many times taller than wide, with a small dark lump sitting on the very tip of the middle one. Real summits are broad: a wide shoulder, a ridge that runs along the top, a top that is a short rough crest and not a point. Make each summit at least as wide at half its height as it is tall above that point. Remove the dark lump. Keep three summits of different heights, keep the snow on the upper third, and let the snow line be uneven with rock showing through.
+- Where the white pole was, there are now loose flat pieces: big flat white and dark green triangles standing out of the rock above the tunnel and beside the middle mountain, like sheets of card. You can see them in `summits` and at the top of `tunnel`. This breaks rule 5. A stream is narrow water lying in a gully on the rock: it is not made of big flat triangles that stand free in the air. Make it a thin winding stream that lies on the rock, or remove it. No flat piece may stick out of the mountain anywhere.
+
+ITEM 4 — THE WATERFALL HAS A TORN EDGE, AND THE TUNNEL ARCH IS MADE OF STEPS
+Pictures: `fall` and `tunnel`.
+- In `fall`, the left edge of the falling water is torn and jagged like ripped paper, with a hole in the sheet and a dark notch at the top. Falling water has soft edges: it starts as a smooth lip at the top, breaks into streaks on the way down, and thins out at the sides into mist. No hard jagged outline, no holes with hard edges.
+- In `tunnel`, the stone arch of the tunnel mouth is built from square blocks in steps, like stairs. A real stone arch is a smooth curve of wedge-shaped stones with a keystone at the top, standing on two straight side walls. Make it a smooth round arch. The same for the west tunnel mouth.
+
+WHEN YOU ARE DONE
+- Run `node ../look.mjs` with no names. No errors in any view, and the slowest view not slower than when you started.
+- Reply with a short list. For each item say one of: done and seen in picture X, or not done, or not sure. Give the number of autumn trees and the number of vehicles.

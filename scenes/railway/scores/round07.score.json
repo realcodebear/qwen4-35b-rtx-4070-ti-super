@@ -1,0 +1,135 @@
+{
+ "when": "2026-12-11T01:01:09.819Z",
+ "totalErrors": 0,
+ "minFps": 60,
+ "views": [
+  {
+   "view": "start",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 60,
+   "picture": "_look/start.jpg",
+   "loaded": true
+  },
+  {
+   "view": "top",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/top.jpg",
+   "loaded": true
+  },
+  {
+   "view": "town",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/town.jpg",
+   "loaded": true
+  },
+  {
+   "view": "houses",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/houses.jpg",
+   "loaded": true
+  },
+  {
+   "view": "train",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/train.jpg",
+   "loaded": true
+  },
+  {
+   "view": "coach",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/coach.jpg",
+   "loaded": true
+  },
+  {
+   "view": "lake",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/lake.jpg",
+   "loaded": true
+  },
+  {
+   "view": "lakelow",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/lakelow.jpg",
+   "loaded": true
+  },
+  {
+   "view": "fall",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/fall.jpg",
+   "loaded": true
+  },
+  {
+   "view": "river",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 60,
+   "picture": "_look/river.jpg",
+   "loaded": true
+  },
+  {
+   "view": "southfall",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 60,
+   "picture": "_look/southfall.jpg",
+   "loaded": true
+  },
+  {
+   "view": "mountains",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/mountains.jpg",
+   "loaded": true
+  },
+  {
+   "view": "tunnel",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/tunnel.jpg",
+   "loaded": true
+  },
+  {
+   "view": "hill",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/hill.jpg",
+   "loaded": true
+  },
+  {
+   "view": "meadow",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/meadow.jpg",
+   "loaded": true
+  },
+  {
+   "view": "edge",
+   "errors": 0,
+   "kinds": 0,
+   "fps": 61,
+   "picture": "_look/edge.jpg",
+   "loaded": true
+  }
+ ]
+}

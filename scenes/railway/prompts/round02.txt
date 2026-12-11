@@ -1,0 +1,55 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 2.
+
+Result of round 1, seen in a browser: the page runs with no errors. The houses, the church, the stalls, the birds, the stream, the sun and the reviewer camera are all fixed and look right. Good work.
+
+HOW TO WORK THIS ROUND
+- One job only: the land and the mountains. Do not touch the train, the water, the trees, the buildings, the sky or the light.
+- Do not read the whole file. Find the parts that build the land slab, the three mountains, the tunnel rock and the castle hill, read only those and what they depend on, and change only those.
+- Work directly. Short checks are enough. Use node for a syntax check at the end.
+- The goal of the whole project is a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files: all surface detail is made inside the page.
+
+WHAT LOOKS WRONG NOW
+- The land is a perfectly flat sheet of one bright green, with a pattern of square blocks in two greens. It looks like a game board.
+- The three mountains are simple pointed cones made of a few large flat grey faces, with a white cap that ends in a straight line. They look like paper models.
+- The tunnel rock is a box. Its sides are flat upright walls with thin vertical stripes. Next to the east tunnel mouth there is a large dark triangular wedge on the side of the rock.
+- The castle hill is a bright lime green dome that does not match the land around it and meets the land with a hard edge.
+- The edge of the slab is a plain brown band.
+
+WHAT IT MUST LOOK LIKE
+
+1. The land
+- Gently uneven, like a real meadow: soft rises and dips of up to about one and a half metres, changing slowly over tens of metres. No steps, no creases.
+- These places stay exactly level and at the height they have now: the railway track bed and two metres either side of it, the station and its platform, the village square, the ground under every building, the three farm fields and the cow pasture, the lake and the river banks. The land blends smoothly into those level places.
+- Everything that stands on the land (trees, lamps, fences, rocks, cows, hay bales, paths, the road) sits exactly on the new surface. Nothing floats and nothing is buried.
+- Grass color: many close shades of natural autumn grass, mixed in soft irregular patches of different sizes, like a real field seen from a hill. Slightly yellow and dry on the open meadows, darker and richer near the lake and the river, worn to bare earth along the paths, around the station and the farm gate. Under the autumn woods the ground is covered with fallen leaves in dull orange and brown. Around the base of each mountain the grass thins out into stones and bare earth.
+- No square, no straight line and no repeating pattern may be visible anywhere in the ground color, from far or from close.
+- Close to the ground the surface must not look like flat paint: it shows fine grain, small color speckle, scattered small stones and many small tufts of longer grass, denser in the open meadows.
+
+2. The three mountains
+- Real mountain shapes: sharp ridges that run down from the summit, deep gullies between them, a few sheer cliff bands, shoulders and smaller side peaks, and fans of loose scree at the foot. Each of the three mountains has its own different shape. They keep their present places, footprints and heights.
+- Much finer surface detail than now, so that no large flat face is visible. The rock looks rough and broken.
+- Rock color: layered grey and brown-grey bands that tilt slightly across the mountain, darker in cracks and gullies, lighter on exposed ridges, with a few rusty and pale streaks.
+- The lower third: grass and low scrub on the gentler slopes, fading out upward into bare rock, with rock showing through on steep parts.
+- Snow: only above a height of about 40 on the tallest mountain and at matching heights on the others. Snow lies on gentle and sheltered parts and is missing on steep faces, where dark rock shows through. The lower edge of the snow is ragged and broken, with tongues of snow reaching down the gullies. Never a straight line.
+- The foot of each mountain blends into the land with stones and thinning grass. No hard edge where mountain meets meadow.
+- The pine trees on the mountains stand exactly on the new surface, upright.
+- The stream on the middle mountain still follows the surface down to the top of the waterfall.
+
+3. The tunnel rock
+- A natural rock outcrop: an irregular mass with an uneven outline seen from above, sloping and overhanging faces, ledges and cracks. No flat upright wall and no vertical stripes. Same kind of layered rock as the mountains, since it is part of the middle mountain's foot.
+- The dark triangular wedge beside the east tunnel mouth is removed.
+- Rough top with grass, moss and a few stones. The waterfall still drops from its front edge into the lake.
+- The train must still pass through it completely hidden, and both stone tunnel arches stay, each set into the rock face so that rock closes around the arch with no gap.
+
+4. The castle hill
+- The same natural grass as the land, in the same shades, not lime green. A smooth natural hill that rises out of the meadow with a soft foot and no hard edge. A few rock outcrops break through its sides. Its top stays flat and level under the castle.
+
+5. The edge of the slab
+- The cut sides of the slab look like a real slice through the ground: a thin dark layer of turf and soil on top, then bands of earth, then rough broken rock below, with an uneven lower edge. Tufts of grass hang over the top edge.
+
+6. Speed
+- The page must still run smoothly. Use many small faces only where they are seen.
+
+WHEN YOU ARE DONE
+- Check the syntax with node. Check that every name you use exists and nothing is used before it is made.
+- Reply with a short list of what you changed and anything you are not sure about.

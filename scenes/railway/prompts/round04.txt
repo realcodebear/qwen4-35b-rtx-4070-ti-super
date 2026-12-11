@@ -1,0 +1,43 @@
+You are improving the 3D scene "Autumn Valley Railway" in the file index.html in the current folder. This is review round 4.
+
+Round 3 was cut off halfway, so the file holds a half-finished round 3. Seen in a browser, the page runs with no errors. What is already good and must stay: the lake has ripples and a clear shallow edge with a pebbly bed, the white blocks on the banks and the white dashes on the river are gone, reeds stand at the lake, both waterfalls are made of separate falling strands, the waterfall off the south edge fades out at the bottom, the mountains are no longer covered in visible triangles, the castle hill rocks are small, and the dark panel at the east tunnel mouth is gone. Good work.
+
+The goal of the project is a realistic look, like a photograph of a real valley on a clear autumn afternoon. No image files and no model files.
+
+HOW TO WORK THIS ROUND
+- Do part A first, then part B. Do not touch the train, the track, the trees or the buildings.
+- Do not read the whole file. Read only the parts you change and what they depend on.
+- Work directly. Use node for a syntax check at the end.
+- After each numbered item, make sure the page would still start: no name used before it is made.
+
+PART A — WHAT IS SEEN FIRST FROM THE STARTING CAMERA
+
+1. Sky and far background. From the starting camera almost the whole background is one flat sand-yellow color, like a dust storm or a beige wall. Only a small strip at the very top is blue. A clear autumn afternoon looks different: deep clear blue overhead, turning gradually paler toward the horizon, with only a thin band of soft warm haze just above the horizon. Below the horizon, under the floating slab, the color must be a soft pale blue-grey distance, not sand yellow. The change from top to bottom must be smooth with no visible band or line.
+
+2. Clouds. There are only two or three small white lumps, with flat faces like cut stones. Make about a dozen soft cumulus clouds of mixed sizes spread over the sky at different distances, rounded and puffy with no flat faces visible, bright white on the sunny side, light grey underneath, drifting slowly.
+
+3. Snow on the mountains. There is still almost no snow. The middle mountain has one thin white line running down it like a painted stripe, and nothing else. The upper third of every mountain must be clearly snow covered when seen from the starting camera: a solid white cap on the summit, a ragged lower edge, tongues of snow reaching down the gullies, dark rock showing through on the steepest faces, and a faint blue shade on the side away from the sun. Remove the thin white line.
+
+4. Mountain rock. Every mountain is wrapped in strong even horizontal stripes from bottom to top, light, dark, light, dark, like a layer cake or a wound-up rope. Real rock layers are faint, broken and tilted, and they are interrupted by gullies, scree and cliff bands. Make the stripes weak and irregular, and let the main look come from light and shadow on ridges and gullies, with grey-brown rock, darker cracks, and paler scree fans at the foot of each mountain where it meets the meadow.
+
+5. Mountain shape. The mountains are still narrow steep cones, and two of them end in a split double spike. Give each one a broad heavy base that spreads out into the meadow, uneven shoulders at different heights, and one clear main summit. No two mountains should have the same outline.
+
+6. The big rock the tunnel runs through. Its sides are covered in large square patches of color, each patch one flat tone, like big pixels or bathroom tiles, and the flat faces of its shape are clearly visible. It must look like one piece of natural rock in the same grey-brown as the mountains: fine grain, cracks, a few ledges with grass, no squares and no visible flat faces. Behind the waterfall the rock is wet and darker.
+
+7. The cut sides of the slab. They are also built from square blocks of color in rows, like pixels. Make smooth natural layers instead: a thin dark line of turf at the top, dark soil, lighter earth with small stones, then rough grey rock that gets darker toward the bottom. The borders between layers are soft and wavy. Fine grain only. No squares.
+
+8. Grass. Close to the camera the meadow is a flat painted floor with thin black spikes standing far apart, like hairs. Make soft clumps of many thin blades, in the same greens and yellows as the ground under them and slightly lighter at the tips, never black. Far more of them, thick near paths, banks and fences, so that at eye height the meadow reads as grass. They sway a little in the wind. The page must stay smooth.
+
+PART B — FINISH THE WATER
+
+9. Reflections. The lake and the river are plain dark blue with dark blotches. Nothing is reflected. Still water in sunshine mirrors what is around it: the blue of the sky, the bright patch near the sun, and softly the big rock, the mountains and the trees on the far bank, all upside down and wobbling with the ripples. At the far side of the lake the reflection is strongest; close to the camera you see more into the water. Add a path of small bright sparkles on the water toward the sun.
+
+10. River surface. The river is one flat blue with short dark dashes painted on it. Replace the dashes with soft lines of current and small ripples that travel downstream, faster in the middle. Add a little white water where the river passes the bridge posts, under the mill wheel, and just before it falls off the south edge.
+
+11. River banks. In places the bank beside the river is a straight brown wall with even vertical ribs, like a wooden fence lying on its side. Make it a low natural bank of dark wet earth and rounded pebbles that slopes into the water, with grass hanging over the top edge.
+
+12. Waterfalls. Both falls now look like thin white hairs or strings hanging down, with gaps you can see through everywhere. A waterfall has body: a dense white core in the middle made of many overlapping strands, thinner and more broken toward the sides, with clumps of water that travel downward. Where the upper fall hits the lake there must be a wide patch of white foam, rings spreading across the lake, and a soft cloud of mist that drifts and fades. The fall off the south edge is the same dense water at the top and breaks into spray and mist lower down.
+
+WHEN YOU ARE DONE
+- Check the syntax with node. Check that every name you use exists and nothing is used before it is made.
+- Reply with a short list of what you changed and anything you are not sure about.
